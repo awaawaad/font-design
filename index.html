@@ -548,6 +548,7 @@ footer{
 #w4s2-g1:checked ~ .layout .side label[for="w4s2-g1"],
 #w4s2-g2:checked ~ .layout .side label[for="w4s2-g2"],
 #w4s3-all:checked ~ .layout .side label[for="w4s3-all"],
+#w4s3-g0:checked ~ .layout .side label[for="w4s3-g0"],
 #w4s3-g1:checked ~ .layout .side label[for="w4s3-g1"],
 #w4s3-g2:checked ~ .layout .side label[for="w4s3-g2"],
 #w4s3-g3:checked ~ .layout .side label[for="w4s3-g3"]{
@@ -577,6 +578,7 @@ footer{
 #w4s2-g1:checked ~ .layout .side label[for="w4s2-g1"] .side-idx,
 #w4s2-g2:checked ~ .layout .side label[for="w4s2-g2"] .side-idx,
 #w4s3-all:checked ~ .layout .side label[for="w4s3-all"] .side-idx,
+#w4s3-g0:checked ~ .layout .side label[for="w4s3-g0"] .side-idx,
 #w4s3-g1:checked ~ .layout .side label[for="w4s3-g1"] .side-idx,
 #w4s3-g2:checked ~ .layout .side label[for="w4s3-g2"] .side-idx,
 #w4s3-g3:checked ~ .layout .side label[for="w4s3-g3"] .side-idx{color:var(--accent-2);}
@@ -603,6 +605,7 @@ footer{
 #w4s2-g1:checked ~ .layout .side label[for="w4s2-g1"] .side-cnt,
 #w4s2-g2:checked ~ .layout .side label[for="w4s2-g2"] .side-cnt,
 #w4s3-all:checked ~ .layout .side label[for="w4s3-all"] .side-cnt,
+#w4s3-g0:checked ~ .layout .side label[for="w4s3-g0"] .side-cnt,
 #w4s3-g1:checked ~ .layout .side label[for="w4s3-g1"] .side-cnt,
 #w4s3-g2:checked ~ .layout .side label[for="w4s3-g2"] .side-cnt,
 #w4s3-g3:checked ~ .layout .side label[for="w4s3-g3"] .side-cnt{color:var(--accent-hi);}
@@ -629,6 +632,7 @@ footer{
 #w4s2-g1:checked ~ .layout .side label[for="w4s2-g1"] .side-name,
 #w4s2-g2:checked ~ .layout .side label[for="w4s2-g2"] .side-name,
 #w4s3-all:checked ~ .layout .side label[for="w4s3-all"] .side-name,
+#w4s3-g0:checked ~ .layout .side label[for="w4s3-g0"] .side-name,
 #w4s3-g1:checked ~ .layout .side label[for="w4s3-g1"] .side-name,
 #w4s3-g2:checked ~ .layout .side label[for="w4s3-g2"] .side-name,
 #w4s3-g3:checked ~ .layout .side label[for="w4s3-g3"] .side-name{color:#fff;font-weight:600;}
@@ -655,12 +659,15 @@ footer{
 #w4s2-all:checked ~ .layout .stage #w4s2-p2,
 #w4s2-g1:checked ~ .layout .stage #w4s2-p1,
 #w4s2-g2:checked ~ .layout .stage #w4s2-p2,
+#w4s3-all:checked ~ .layout .stage #w4s3-p0,
 #w4s3-all:checked ~ .layout .stage #w4s3-p1,
 #w4s3-all:checked ~ .layout .stage #w4s3-p2,
+#w4s3-g0:checked ~ .layout .stage #w4s3-p0,
 #w4s3-g1:checked ~ .layout .stage #w4s3-p1,
 #w4s3-g2:checked ~ .layout .stage #w4s3-p2,
 #w4s3-g3:checked ~ .layout .stage #w4s3-p3{display:block;}
 #w4s2-all:checked ~ .layout .stage #w4s2-p2,
+#w4s3-all:checked ~ .layout .stage #w4s3-p1,
 #w4s3-all:checked ~ .layout .stage #w4s3-p2{margin-top:38px;}
 
 /* ═══════════════════════════════════════════════
@@ -792,7 +799,7 @@ footer{
   <header>
     <div class="header-top">
       <div class="eyebrow">视觉传达设计 · 字体设计课程</div>
-      <div class="course-pill"><span class="dot"></span><span>4 阶段归档 · 作业四（3/4）已上线 · 73 件展示</span></div>
+      <div class="course-pill"><span class="dot"></span><span>4 阶段归档 · 作业四（3/4）已上线 · 79 件展示</span></div>
     </div>
     <h1>字体设计</h1>
     <p class="subtitle">线构成研究 · 云南少数民族字母 · 衬线与无衬线 · 民族字标 / 半甜 / 五路停留（3/4）</p>
@@ -1046,9 +1053,9 @@ footer{
         <div class="w4-subtab-desc">景迈古茶 × 火炭杨梅 全套直展</div>
       </label>
       <label class="w4-subtab" for="w4-sub3">
-        <div class="w4-subtab-top"><span class="w4-subtab-idx">SUB 03</span><span class="w4-subtab-pill">已完结 · 8 件 + 官网</span></div>
+        <div class="w4-subtab-top"><span class="w4-subtab-idx">SUB 03</span><span class="w4-subtab-pill">已完结 · 14 件 + 官网</span></div>
         <div class="w4-subtab-name">小作业三 · 「五路停留」VI</div>
-        <div class="w4-subtab-desc">办公 VI 全览 × 网页内嵌实机</div>
+        <div class="w4-subtab-desc">调研画像 × 小元素实验 × VI 实景</div>
       </label>
       <label class="w4-subtab" for="w4-sub4">
         <div class="w4-subtab-top"><span class="w4-subtab-idx">SUB 04</span><span class="w4-subtab-pill">周四上线 · 筹备中</span></div>
@@ -1218,46 +1225,61 @@ footer{
         </div>
 
         <input class="g-radio" type="radio" name="grp-w4s3" id="w4s3-all" checked>
+        <input class="g-radio" type="radio" name="grp-w4s3" id="w4s3-g0">
         <input class="g-radio" type="radio" name="grp-w4s3" id="w4s3-g1">
         <input class="g-radio" type="radio" name="grp-w4s3" id="w4s3-g2">
         <input class="g-radio" type="radio" name="grp-w4s3" id="w4s3-g3">
         <div class="layout">
           <div class="side-col">
             <nav class="side" aria-label="小作业三五路停留分组">
-              <label class="side-item" for="w4s3-all"><span class="side-idx">00</span><span class="side-name">全套 VI 直览</span><span class="side-cnt">8/8</span></label>
-              <label class="side-item" for="w4s3-g1"><span class="side-idx">01</span><span class="side-name">印标与规范体系</span><span class="side-cnt">4/4</span></label>
-              <label class="side-item" for="w4s3-g2"><span class="side-idx">02</span><span class="side-name">办公 VI 与实景</span><span class="side-cnt">4/4</span></label>
-              <label class="side-item" for="w4s3-g3"><span class="side-idx">03</span><span class="side-name">互动官网实机</span><span class="side-cnt">LIVE</span></label>
+              <label class="side-item" for="w4s3-all"><span class="side-idx">00</span><span class="side-name">全流程＋成品直览</span><span class="side-cnt">14/14</span></label>
+              <label class="side-item" for="w4s3-g0"><span class="side-idx">01</span><span class="side-name">调研与小元素实验</span><span class="side-cnt">6/6</span></label>
+              <label class="side-item" for="w4s3-g1"><span class="side-idx">02</span><span class="side-name">印标与规范体系</span><span class="side-cnt">4/4</span></label>
+              <label class="side-item" for="w4s3-g2"><span class="side-idx">03</span><span class="side-name">办公 VI 与实景</span><span class="side-cnt">4/4</span></label>
+              <label class="side-item" for="w4s3-g3"><span class="side-idx">04</span><span class="side-name">互动官网实机</span><span class="side-cnt">LIVE</span></label>
             </nav>
             <div class="ppt-grid">
-              <a class="ppt-btn ppt-sq" href="files/w4_wulu_vi.pptx" download="作业四（三）-五路停留品牌VI设计-温博文.pptx" title="下载作业四（三）五路停留 VI PPT" onclick="event.preventDefault();var a=this;fetch(a.href).then(function(r){return r.blob();}).then(function(b){var u=URL.createObjectURL(b);var l=document.createElement('a');l.href=u;l.download=a.getAttribute('download')||'w4_wulu_vi.pptx';document.body.appendChild(l);l.click();document.body.removeChild(l);setTimeout(function(){URL.revokeObjectURL(u);},8000);}).catch(function(){location.href=a.href;});"><span class="t">PPT 3</span><span class="s" id="ppt3-sz">2.7 MB</span><span class="a">↓</span></a>
+              <a class="ppt-btn ppt-sq" href="files/w4_wulu_vi.pptx" download="作业四（三）-五路停留品牌VI设计-温博文.pptx" title="下载作业四（三）五路停留 VI PPT" onclick="event.preventDefault();var a=this;fetch(a.href).then(function(r){return r.blob();}).then(function(b){var u=URL.createObjectURL(b);var l=document.createElement('a');l.href=u;l.download=a.getAttribute('download')||'w4_wulu_vi.pptx';document.body.appendChild(l);l.click();document.body.removeChild(l);setTimeout(function(){URL.revokeObjectURL(u);},8000);}).catch(function(){location.href=a.href;});"><span class="t">PPT 3</span><span class="s" id="ppt3-sz">4.7 MB</span><span class="a">↓</span></a>
               <a class="ppt-btn ppt-sq wulu-live" href="wulu/index.html" target="_blank" rel="noopener" title="新窗口全屏打开五路停留官网"><span class="t">五路官网</span><span class="s">新窗打开</span><span class="a">↗</span></a>
             </div>
           </div>
           <div class="stage">
-            <div class="group-panel skin-wulu" id="w4s3-p1">
-              <div class="stage-head"><h2>01 五路停留 · 印标定稿与规范体系</h2><span class="stage-tag">Master ① 三态总览 × 38/62 一颗印模数 × ③ 温润霁蓝 × 四阶段迭代</span></div>
+            <div class="group-panel skin-wulu" id="w4s3-p0">
+              <div class="stage-head"><h2>01 前期调研、人群画像、小元素实验与 B×C 合流过程</h2><span class="stage-tag">目标受众实证 × 审美纠偏 × 先造 6 大可复用小元素 × 浓淡对决 × 合并终稿</span></div>
               <div class="grid w4-pair">
-                <figure data-idx="01"><div class="art w4-dark"><img src="img/w4_wulu_brand.png" loading="lazy" decoding="async" alt="五路停留 旗舰定稿三态总览"></div><figcaption class="fig-cap"><span class="fig-idx">01</span><span class="fig-title">旗舰定稿（Master ①）：宣纸正彩 × 霁蓝反白 × 纯黑墨稿验骨</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-                <figure data-idx="02"><div class="art w4-dark"><img src="img/w4_wulu_grid.png" loading="lazy" decoding="async" alt="五路停留 VI 基础规范与 6 件套零件库"></div><figcaption class="fig-cap"><span class="fig-idx">02</span><span class="fig-title">VI 基础规范：38/62 模数、③ 温润霁蓝五色、12mm 缩微与 6 件套</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-                <figure data-idx="03"><div class="art w4-dark"><img src="img/w4_wulu_web.png" loading="lazy" decoding="async" alt="五路停留 纯前端独立互动官网实机界面预览"></div><figcaption class="fig-cap"><span class="fig-idx">03</span><span class="fig-title">纯前端互动官网 wulu/index.html 预览：交付签收台 × 缩微压测</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-                <figure data-idx="04"><div class="art w4-dark"><img src="img/w4_wulu_evolution.png" loading="lazy" decoding="async" alt="五路停留 四阶段迭代演进复盘"></div><figcaption class="fig-cap"><span class="fig-idx">04</span><span class="fig-title">迭代复盘：方案 A 金石 → B 切角微火苗 → C 说文小篆 → Master ①</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="01"><div class="art w4-dark"><img src="img/w4_wulu_research.png" loading="lazy" decoding="async" alt="五路停留 前期商业调研与目标人群画像"></div><figcaption class="fig-cap"><span class="fig-idx">01</span><span class="fig-title">前期商业调研、30–45 岁双角色目标人群画像与本人 4 项核心审美纠偏</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="02"><div class="art w4-dark"><img src="img/w4_wulu_proc_board1.png" loading="lazy" decoding="async" alt="五路停留 首批三案对比与12mm压测"></div><figcaption class="fig-cap"><span class="fig-idx">02</span><span class="fig-title">首批三案横向对比实验（方案 A 金石 vs B 刀刻微火苗 vs C 说文小篆）+ 12mm 原寸压测</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="03"><div class="art w4-dark"><img src="img/w4_wulu_proc_motifs.png" loading="lazy" decoding="async" alt="五路停留 视觉小元素标本与三档蓝白对比"></div><figcaption class="fig-cap"><span class="fig-idx">03</span><span class="fig-title">视觉小元素模块化提取实验（蓝丝栏天井 / 彝族双菱 / 彩云折线 / 微火苗）与三档蓝白色温比色</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="04"><div class="art w4-dark"><img src="img/w4_wulu_proc_ui.png" loading="lazy" decoding="async" alt="五路停留 素简4件套与丰满6件套对比"></div><figcaption class="fig-cap"><span class="fig-idx">04</span><span class="fig-title">UI 浓淡实战对比：主动否决偏素的极简 4 件套，拍板丰满 6 件套视觉系统</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="05"><div class="art w4-dark"><img src="img/w4_wulu_proc_merge.png" loading="lazy" decoding="async" alt="五路停留 B切角与C小篆合并对决"></div><figcaption class="fig-cap"><span class="fig-idx">05</span><span class="fig-title">B 切角锋芒 × C 正宗《说文》小篆合并升级对决：人脑主导收敛出 Master ①</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="06"><div class="art w4-dark"><img src="img/w4_wulu_proc_jilan.png" loading="lazy" decoding="async" alt="五路停留 温润霁蓝6件套实装全览"></div><figcaption class="fig-cap"><span class="fig-idx">06</span><span class="fig-title">③ 号温润霁蓝 × 暖铜微火苗 × 6 件套全系统落地预演（验证 UI 与海报高度统一）</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
               </div>
-              <div class="w4-note-strip"><strong>实时交互体验：</strong>点击左侧 <strong>「03 互动官网实机 LIVE」</strong> 可直接在本网页内嵌操作真实网站，或点击 <a href="wulu/index.html" target="_blank" rel="noopener" style="color:#8EB2EE;font-weight:700;text-decoration:underline;">新窗口打开 wulu/index.html ↗</a>。</div>
+              <div class="w4-note-strip"><strong>作者主导设计过程：</strong>先做 B2B 受众调研证伪→否决 AI 炫酷暗黑风→先造 6 枚可复用小元素做浓淡与三档色温比对→主动跨模型拆解合并 B 切角微火苗 × C《说文》小篆得到 Master ①，让整套 VI 既有文化底蕴又有工程秩序。</div>
+            </div>
+
+            <div class="group-panel skin-wulu" id="w4s3-p1">
+              <div class="stage-head"><h2>02 五路停留 · 印标定稿与规范体系</h2><span class="stage-tag">Master ① 三态总览 × 38/62 一颗印模数 × ③ 温润霁蓝 × 四阶段迭代</span></div>
+              <div class="grid w4-pair">
+                <figure data-idx="07"><div class="art w4-dark"><img src="img/w4_wulu_brand.png" loading="lazy" decoding="async" alt="五路停留 旗舰定稿三态总览"></div><figcaption class="fig-cap"><span class="fig-idx">07</span><span class="fig-title">旗舰定稿（Master ①）：宣纸正彩 × 霁蓝反白 × 纯黑墨稿验骨</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="08"><div class="art w4-dark"><img src="img/w4_wulu_grid.png" loading="lazy" decoding="async" alt="五路停留 VI 基础规范与 6 件套零件库"></div><figcaption class="fig-cap"><span class="fig-idx">08</span><span class="fig-title">VI 基础规范：38/62 模数、③ 温润霁蓝五色、12mm 缩微与 6 件套</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="09"><div class="art w4-dark"><img src="img/w4_wulu_web.png" loading="lazy" decoding="async" alt="五路停留 纯前端独立互动官网实机界面预览"></div><figcaption class="fig-cap"><span class="fig-idx">09</span><span class="fig-title">纯前端互动官网 wulu/index.html 预览：交付签收台 × 缩微压测</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="10"><div class="art w4-dark"><img src="img/w4_wulu_evolution.png" loading="lazy" decoding="async" alt="五路停留 四阶段迭代演进复盘"></div><figcaption class="fig-cap"><span class="fig-idx">10</span><span class="fig-title">迭代复盘：方案 A 金石 → B 切角微火苗 → C 说文小篆 → Master ①</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+              </div>
+              <div class="w4-note-strip"><strong>实时交互体验：</strong>点击左侧 <strong>「04 互动官网实机 LIVE」</strong> 可直接在本网页内嵌操作真实网站，或点击 <a href="wulu/index.html" target="_blank" rel="noopener" style="color:#8EB2EE;font-weight:700;text-decoration:underline;">新窗口打开 wulu/index.html ↗</a>。</div>
             </div>
 
             <div class="group-panel skin-wulu" id="w4s3-p2">
-              <div class="stage-head"><h2>02 五路停留 · 办公 VI 应用与摄影实景</h2><span class="stage-tag">90×54mm 工程规范 × 300g 棉纸压凹实景 × A2 双海报 × 办公大屏横幅</span></div>
+              <div class="stage-head"><h2>03 五路停留 · 办公 VI 应用与摄影实景</h2><span class="stage-tag">90×54mm 工程规范 × 300g 棉纸压凹实景 × A2 双海报 × 办公大屏横幅</span></div>
               <div class="grid w4-pair">
-                <figure data-idx="05"><div class="art w4-dark"><img src="img/w4_wulu_card.png" loading="lazy" decoding="async" alt="五路停留 90×54mm 双面商务名片工程规范"></div><figcaption class="fig-cap"><span class="fig-idx">05</span><span class="fig-title">办公应用（一）：90×54mm 双面名片规范与 1C 专色压凹工艺单</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-                <figure data-idx="06"><div class="art w4-dark"><img src="img/w4_wulu_mockup.png" loading="lazy" decoding="async" alt="五路停留 300g 厚棉纸双面名片摄影级实景"></div><figcaption class="fig-cap"><span class="fig-idx">06</span><span class="fig-title">300g 特种棉纸双面名片实景（正反压凹主标 × 满版双菱暗纹）</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-                <figure data-idx="07"><div class="art w4-dark"><img src="img/w4_wulu_poster.png" loading="lazy" decoding="async" alt="五路停留 A2 竖版品牌双海报展板"></div><figcaption class="fig-cap"><span class="fig-idx">07</span><span class="fig-title">办公应用（二）：A2 竖版双海报（深锚蓝视觉锤 × 宣纸留白版）</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-                <figure data-idx="08"><div class="art w4-dark"><img src="img/w4_wulu_banner.png" loading="lazy" decoding="async" alt="五路停留 1920×480 会议室与迎宾大屏横幅"></div><figcaption class="fig-cap"><span class="fig-idx">08</span><span class="fig-title">办公应用（三）：会议室与迎宾大屏横幅（单帧全信息直达）</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="11"><div class="art w4-dark"><img src="img/w4_wulu_card.png" loading="lazy" decoding="async" alt="五路停留 90×54mm 双面商务名片工程规范"></div><figcaption class="fig-cap"><span class="fig-idx">11</span><span class="fig-title">办公应用（一）：90×54mm 双面名片规范与 1C 专色压凹工艺单</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="12"><div class="art w4-dark"><img src="img/w4_wulu_mockup.png" loading="lazy" decoding="async" alt="五路停留 300g 厚棉纸双面名片摄影级实景"></div><figcaption class="fig-cap"><span class="fig-idx">12</span><span class="fig-title">300g 特种棉纸双面名片实景（正反压凹主标 × 满版双菱暗纹）</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="13"><div class="art w4-dark"><img src="img/w4_wulu_poster.png" loading="lazy" decoding="async" alt="五路停留 A2 竖版品牌双海报展板"></div><figcaption class="fig-cap"><span class="fig-idx">13</span><span class="fig-title">办公应用（二）：A2 竖版双海报（深锚蓝视觉锤 × 宣纸留白版）</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="14"><div class="art w4-dark"><img src="img/w4_wulu_banner.png" loading="lazy" decoding="async" alt="五路停留 1920×480 会议室与迎宾大屏横幅"></div><figcaption class="fig-cap"><span class="fig-idx">14</span><span class="fig-title">办公应用（三）：会议室与迎宾大屏横幅（单帧全信息直达）</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
               </div>
             </div>
 
             <div class="group-panel skin-wulu" id="w4s3-p3">
-              <div class="stage-head"><h2>03 五路停留 · 纯前端独立官网实机嵌入展示</h2><span class="stage-tag">wulu/index.html 内嵌交互展厅（支持签收台盖章、切肤与缩微滑块）</span></div>
+              <div class="stage-head"><h2>04 五路停留 · 纯前端独立官网实机嵌入展示</h2><span class="stage-tag">wulu/index.html 内嵌交互展厅（支持签收台盖章、切肤与缩微滑块）</span></div>
               <div class="w4-live-frame">
                 <div class="w4-live-bar">
                   <div class="w4-live-dots">
