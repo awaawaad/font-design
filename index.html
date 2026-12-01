@@ -57,7 +57,7 @@ body::after{
   z-index:0;pointer-events:none;
 }
 
-.w-radio,.g-radio{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;}
+.w-radio,.g-radio,.sub-radio{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;}
 
 /* ═══════════════════════════════════════════════
    主体容器 & 头部
@@ -369,6 +369,90 @@ figure:hover .fig-zoom{color:var(--accent-hi);}
 }
 .work-w4 .w4-note-strip strong{color:var(--accent-hi);}
 
+/* ── 第四次作业：一～四小作业独立大栏切换与实时展厅 ── */
+.w4-subtabs{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
+  margin:0 0 28px;
+}
+.w4-subtab{
+  position:relative;display:flex;flex-direction:column;gap:6px;
+  padding:16px 18px;border-radius:14px;cursor:pointer;user-select:none;
+  background:var(--panel);border:1px solid var(--line);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  transition:all .24s var(--ease);
+}
+.w4-subtab:hover{border-color:var(--line-hi);background:rgba(255,255,255,.05);transform:translateY(-2px);}
+.w4-subtab-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.w4-subtab-idx{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);}
+.w4-subtab-pill{
+  font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:999px;
+  background:rgba(255,255,255,.06);color:var(--dim);
+}
+.w4-subtab-name{font-size:15px;font-weight:600;color:rgba(255,255,255,.86);line-height:1.35;}
+.w4-subtab-desc{font-size:12px;color:var(--muted);line-height:1.4;}
+
+#w4-sub1:checked ~ .w4-subtabs label[for="w4-sub1"]{
+  background:rgba(232,93,4,.16);border-color:rgba(232,93,4,.55);
+  box-shadow:0 8px 26px rgba(232,93,4,.14);
+}
+#w4-sub1:checked ~ .w4-subtabs label[for="w4-sub1"] .w4-subtab-idx,
+#w4-sub1:checked ~ .w4-subtabs label[for="w4-sub1"] .w4-subtab-pill{color:var(--accent-hi);background:rgba(232,93,4,.2);}
+
+#w4-sub2:checked ~ .w4-subtabs label[for="w4-sub2"]{
+  background:rgba(40,110,74,.20);border-color:rgba(76,175,124,.55);
+  box-shadow:0 8px 26px rgba(40,110,74,.18);
+}
+#w4-sub2:checked ~ .w4-subtabs label[for="w4-sub2"] .w4-subtab-idx,
+#w4-sub2:checked ~ .w4-subtabs label[for="w4-sub2"] .w4-subtab-pill{color:#7DE2AC;background:rgba(76,175,124,.2);}
+
+#w4-sub3:checked ~ .w4-subtabs label[for="w4-sub3"]{
+  background:rgba(57,91,153,.24);border-color:rgba(127,165,230,.62);
+  box-shadow:0 8px 26px rgba(57,91,153,.24);
+}
+#w4-sub3:checked ~ .w4-subtabs label[for="w4-sub3"] .w4-subtab-idx,
+#w4-sub3:checked ~ .w4-subtabs label[for="w4-sub3"] .w4-subtab-pill{color:#9CC0FF;background:rgba(127,165,230,.2);}
+
+#w4-sub4:checked ~ .w4-subtabs label[for="w4-sub4"]{
+  background:rgba(255,255,255,.07);border-color:var(--line-hi);
+}
+.w4-subtab-active-fix,
+#w4-sub1:checked ~ .w4-subtabs label[for="w4-sub1"] .w4-subtab-name,
+#w4-sub2:checked ~ .w4-subtabs label[for="w4-sub2"] .w4-subtab-name,
+#w4-sub3:checked ~ .w4-subtabs label[for="w4-sub3"] .w4-subtab-name,
+#w4-sub4:checked ~ .w4-subtabs label[for="w4-sub4"] .w4-subtab-name{color:#fff;}
+
+.w4-subpanel{display:none;animation:fadeUp .34s var(--ease) both;}
+#w4-sub1:checked ~ .w4-subpanels #w4-subpanel-1,
+#w4-sub2:checked ~ .w4-subpanels #w4-subpanel-2,
+#w4-sub3:checked ~ .w4-subpanels #w4-subpanel-3,
+#w4-sub4:checked ~ .w4-subpanels #w4-subpanel-4{display:block;}
+
+.w4-live-frame{
+  border-radius:14px;overflow:hidden;
+  border:1px solid rgba(127,165,230,.45);
+  background:#0C1322;
+  box-shadow:0 16px 46px rgba(0,0,0,.42);
+}
+.w4-live-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:11px 16px;background:#131E34;border-bottom:1px solid rgba(255,255,255,.1);
+}
+.w4-live-dots{display:inline-flex;align-items:center;gap:7px;}
+.w4-live-dots span{width:10px;height:10px;border-radius:50%;display:inline-block;}
+.w4-live-url{
+  font-family:var(--mono);font-size:11.5px;color:#B8CCE8;
+  background:rgba(255,255,255,.06);padding:4px 12px;border-radius:999px;
+}
+.w4-live-pop{
+  font-family:var(--mono);font-size:11.5px;font-weight:600;color:#fff;text-decoration:none;
+  padding:5px 12px;border-radius:8px;background:#395B99;border:1px solid #6E97DE;
+  transition:filter .2s;
+}
+.w4-live-pop:hover{filter:brightness(1.12);}
+.w4-live-frame iframe{
+  width:100%;height:760px;border:none;display:block;background:#F6F4EC;
+}
+
 /* ── 第二次作业：三列调研说明卡片 ── */
 .work-note{
   display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
@@ -455,15 +539,18 @@ footer{
 #w3-g0:checked ~ .layout .side label[for="w3-g0"],
 #w3-g1:checked ~ .layout .side label[for="w3-g1"],
 #w3-g2:checked ~ .layout .side label[for="w3-g2"],
-#w4-g0:checked ~ .layout .side label[for="w4-g0"],
-#w4-g1:checked ~ .layout .side label[for="w4-g1"],
-#w4-g2:checked ~ .layout .side label[for="w4-g2"],
-#w4-g3:checked ~ .layout .side label[for="w4-g3"],
-#w4-g4:checked ~ .layout .side label[for="w4-g4"],
-#w4-g5:checked ~ .layout .side label[for="w4-g5"],
-#w4-g6:checked ~ .layout .side label[for="w4-g6"],
-#w4-g7:checked ~ .layout .side label[for="w4-g7"],
-#w4-g8:checked ~ .layout .side label[for="w4-g8"]{
+#w4s1-g0:checked ~ .layout .side label[for="w4s1-g0"],
+#w4s1-g1:checked ~ .layout .side label[for="w4s1-g1"],
+#w4s1-g2:checked ~ .layout .side label[for="w4s1-g2"],
+#w4s1-g3:checked ~ .layout .side label[for="w4s1-g3"],
+#w4s1-g4:checked ~ .layout .side label[for="w4s1-g4"],
+#w4s2-all:checked ~ .layout .side label[for="w4s2-all"],
+#w4s2-g1:checked ~ .layout .side label[for="w4s2-g1"],
+#w4s2-g2:checked ~ .layout .side label[for="w4s2-g2"],
+#w4s3-all:checked ~ .layout .side label[for="w4s3-all"],
+#w4s3-g1:checked ~ .layout .side label[for="w4s3-g1"],
+#w4s3-g2:checked ~ .layout .side label[for="w4s3-g2"],
+#w4s3-g3:checked ~ .layout .side label[for="w4s3-g3"]{
   --side-accent:var(--accent);
   background:var(--accent-bg);
   box-shadow:inset 0 0 0 1px var(--accent-glow),0 0 20px rgba(232,93,4,.08);
@@ -481,15 +568,18 @@ footer{
 #w3-g0:checked ~ .layout .side label[for="w3-g0"] .side-idx,
 #w3-g1:checked ~ .layout .side label[for="w3-g1"] .side-idx,
 #w3-g2:checked ~ .layout .side label[for="w3-g2"] .side-idx,
-#w4-g0:checked ~ .layout .side label[for="w4-g0"] .side-idx,
-#w4-g1:checked ~ .layout .side label[for="w4-g1"] .side-idx,
-#w4-g2:checked ~ .layout .side label[for="w4-g2"] .side-idx,
-#w4-g3:checked ~ .layout .side label[for="w4-g3"] .side-idx,
-#w4-g4:checked ~ .layout .side label[for="w4-g4"] .side-idx,
-#w4-g5:checked ~ .layout .side label[for="w4-g5"] .side-idx,
-#w4-g6:checked ~ .layout .side label[for="w4-g6"] .side-idx,
-#w4-g7:checked ~ .layout .side label[for="w4-g7"] .side-idx,
-#w4-g8:checked ~ .layout .side label[for="w4-g8"] .side-idx{color:var(--accent-2);}
+#w4s1-g0:checked ~ .layout .side label[for="w4s1-g0"] .side-idx,
+#w4s1-g1:checked ~ .layout .side label[for="w4s1-g1"] .side-idx,
+#w4s1-g2:checked ~ .layout .side label[for="w4s1-g2"] .side-idx,
+#w4s1-g3:checked ~ .layout .side label[for="w4s1-g3"] .side-idx,
+#w4s1-g4:checked ~ .layout .side label[for="w4s1-g4"] .side-idx,
+#w4s2-all:checked ~ .layout .side label[for="w4s2-all"] .side-idx,
+#w4s2-g1:checked ~ .layout .side label[for="w4s2-g1"] .side-idx,
+#w4s2-g2:checked ~ .layout .side label[for="w4s2-g2"] .side-idx,
+#w4s3-all:checked ~ .layout .side label[for="w4s3-all"] .side-idx,
+#w4s3-g1:checked ~ .layout .side label[for="w4s3-g1"] .side-idx,
+#w4s3-g2:checked ~ .layout .side label[for="w4s3-g2"] .side-idx,
+#w4s3-g3:checked ~ .layout .side label[for="w4s3-g3"] .side-idx{color:var(--accent-2);}
 
 #w1-g0:checked ~ .layout .side label[for="w1-g0"] .side-cnt,
 #w1-g1:checked ~ .layout .side label[for="w1-g1"] .side-cnt,
@@ -504,15 +594,18 @@ footer{
 #w3-g0:checked ~ .layout .side label[for="w3-g0"] .side-cnt,
 #w3-g1:checked ~ .layout .side label[for="w3-g1"] .side-cnt,
 #w3-g2:checked ~ .layout .side label[for="w3-g2"] .side-cnt,
-#w4-g0:checked ~ .layout .side label[for="w4-g0"] .side-cnt,
-#w4-g1:checked ~ .layout .side label[for="w4-g1"] .side-cnt,
-#w4-g2:checked ~ .layout .side label[for="w4-g2"] .side-cnt,
-#w4-g3:checked ~ .layout .side label[for="w4-g3"] .side-cnt,
-#w4-g4:checked ~ .layout .side label[for="w4-g4"] .side-cnt,
-#w4-g5:checked ~ .layout .side label[for="w4-g5"] .side-cnt,
-#w4-g6:checked ~ .layout .side label[for="w4-g6"] .side-cnt,
-#w4-g7:checked ~ .layout .side label[for="w4-g7"] .side-cnt,
-#w4-g8:checked ~ .layout .side label[for="w4-g8"] .side-cnt{color:var(--accent-hi);}
+#w4s1-g0:checked ~ .layout .side label[for="w4s1-g0"] .side-cnt,
+#w4s1-g1:checked ~ .layout .side label[for="w4s1-g1"] .side-cnt,
+#w4s1-g2:checked ~ .layout .side label[for="w4s1-g2"] .side-cnt,
+#w4s1-g3:checked ~ .layout .side label[for="w4s1-g3"] .side-cnt,
+#w4s1-g4:checked ~ .layout .side label[for="w4s1-g4"] .side-cnt,
+#w4s2-all:checked ~ .layout .side label[for="w4s2-all"] .side-cnt,
+#w4s2-g1:checked ~ .layout .side label[for="w4s2-g1"] .side-cnt,
+#w4s2-g2:checked ~ .layout .side label[for="w4s2-g2"] .side-cnt,
+#w4s3-all:checked ~ .layout .side label[for="w4s3-all"] .side-cnt,
+#w4s3-g1:checked ~ .layout .side label[for="w4s3-g1"] .side-cnt,
+#w4s3-g2:checked ~ .layout .side label[for="w4s3-g2"] .side-cnt,
+#w4s3-g3:checked ~ .layout .side label[for="w4s3-g3"] .side-cnt{color:var(--accent-hi);}
 
 #w1-g0:checked ~ .layout .side label[for="w1-g0"] .side-name,
 #w1-g1:checked ~ .layout .side label[for="w1-g1"] .side-name,
@@ -527,15 +620,18 @@ footer{
 #w3-g0:checked ~ .layout .side label[for="w3-g0"] .side-name,
 #w3-g1:checked ~ .layout .side label[for="w3-g1"] .side-name,
 #w3-g2:checked ~ .layout .side label[for="w3-g2"] .side-name,
-#w4-g0:checked ~ .layout .side label[for="w4-g0"] .side-name,
-#w4-g1:checked ~ .layout .side label[for="w4-g1"] .side-name,
-#w4-g2:checked ~ .layout .side label[for="w4-g2"] .side-name,
-#w4-g3:checked ~ .layout .side label[for="w4-g3"] .side-name,
-#w4-g4:checked ~ .layout .side label[for="w4-g4"] .side-name,
-#w4-g5:checked ~ .layout .side label[for="w4-g5"] .side-name,
-#w4-g6:checked ~ .layout .side label[for="w4-g6"] .side-name,
-#w4-g7:checked ~ .layout .side label[for="w4-g7"] .side-name,
-#w4-g8:checked ~ .layout .side label[for="w4-g8"] .side-name{color:#fff;font-weight:600;}
+#w4s1-g0:checked ~ .layout .side label[for="w4s1-g0"] .side-name,
+#w4s1-g1:checked ~ .layout .side label[for="w4s1-g1"] .side-name,
+#w4s1-g2:checked ~ .layout .side label[for="w4s1-g2"] .side-name,
+#w4s1-g3:checked ~ .layout .side label[for="w4s1-g3"] .side-name,
+#w4s1-g4:checked ~ .layout .side label[for="w4s1-g4"] .side-name,
+#w4s2-all:checked ~ .layout .side label[for="w4s2-all"] .side-name,
+#w4s2-g1:checked ~ .layout .side label[for="w4s2-g1"] .side-name,
+#w4s2-g2:checked ~ .layout .side label[for="w4s2-g2"] .side-name,
+#w4s3-all:checked ~ .layout .side label[for="w4s3-all"] .side-name,
+#w4s3-g1:checked ~ .layout .side label[for="w4s3-g1"] .side-name,
+#w4s3-g2:checked ~ .layout .side label[for="w4s3-g2"] .side-name,
+#w4s3-g3:checked ~ .layout .side label[for="w4s3-g3"] .side-name{color:#fff;font-weight:600;}
 
 #w1-g0:checked ~ .layout .stage #w1-p0,
 #w1-g1:checked ~ .layout .stage #w1-p1,
@@ -550,15 +646,22 @@ footer{
 #w3-g0:checked ~ .layout .stage #w3-p0,
 #w3-g1:checked ~ .layout .stage #w3-p1,
 #w3-g2:checked ~ .layout .stage #w3-p2,
-#w4-g0:checked ~ .layout .stage #w4-p0,
-#w4-g1:checked ~ .layout .stage #w4-p1,
-#w4-g2:checked ~ .layout .stage #w4-p2,
-#w4-g3:checked ~ .layout .stage #w4-p3,
-#w4-g4:checked ~ .layout .stage #w4-p4,
-#w4-g5:checked ~ .layout .stage #w4-p5,
-#w4-g6:checked ~ .layout .stage #w4-p6,
-#w4-g7:checked ~ .layout .stage #w4-p7,
-#w4-g8:checked ~ .layout .stage #w4-p8{display:block;}
+#w4s1-g0:checked ~ .layout .stage #w4s1-p0,
+#w4s1-g1:checked ~ .layout .stage #w4s1-p1,
+#w4s1-g2:checked ~ .layout .stage #w4s1-p2,
+#w4s1-g3:checked ~ .layout .stage #w4s1-p3,
+#w4s1-g4:checked ~ .layout .stage #w4s1-p4,
+#w4s2-all:checked ~ .layout .stage #w4s2-p1,
+#w4s2-all:checked ~ .layout .stage #w4s2-p2,
+#w4s2-g1:checked ~ .layout .stage #w4s2-p1,
+#w4s2-g2:checked ~ .layout .stage #w4s2-p2,
+#w4s3-all:checked ~ .layout .stage #w4s3-p1,
+#w4s3-all:checked ~ .layout .stage #w4s3-p2,
+#w4s3-g1:checked ~ .layout .stage #w4s3-p1,
+#w4s3-g2:checked ~ .layout .stage #w4s3-p2,
+#w4s3-g3:checked ~ .layout .stage #w4s3-p3{display:block;}
+#w4s2-all:checked ~ .layout .stage #w4s2-p2,
+#w4s3-all:checked ~ .layout .stage #w4s3-p2{margin-top:38px;}
 
 /* ═══════════════════════════════════════════════
    画廊灯箱（支持左右切换、键盘、手势、放大细节）
@@ -652,6 +755,8 @@ footer{
   .stage{width:100%;max-width:100%;}
   .grid{max-width:100%;}
   .work-w4 .grid.w4-pair,.work-w4 .grid.w4-drafts{grid-template-columns:1fr;}
+  .w4-subtabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .w4-live-frame iframe{height:560px;}
   .wrap{padding:0 16px 68px;}
   .work-tabs{padding:8px;gap:6px;top:8px;border-radius:14px;}
   .work-tabs label{min-width:0;padding:9px 12px;font-size:12px;gap:6px;}
@@ -917,152 +1022,269 @@ footer{
     </div>
   </section>
 
-  <!-- ═══════════ 第四次作业（一～三） ═══════════ -->
+  <!-- ═══════════ 第四次作业：一～四小作业分馆展厅 ═══════════ -->
   <section class="work work-w4" id="work-w4">
     <div class="stage-head">
-      <h2>第四次作业（一～三）｜民族字标 × 「半甜」× 「五路停留」品牌 VI</h2>
-      <span class="stage-tag">作业四 3/4 · 四族纯字标 × 景迈山半甜 × 温润霁蓝网络开发品牌 VI 与互动官网</span>
+      <h2>第四次作业｜四大专题标志与品牌 VI 实训</h2>
+      <span class="stage-tag">作业四 3/4 · 分设 1～4 次小作业独立大栏，网页直接展览全套展板与互动官网</span>
     </div>
 
-    <div class="work-note">
-      <div class="note-card">
-        <h3><span>01</span>文化与风物调研</h3>
-        <p>（一）云南四族提取节庆与建筑基因做笔画同构；（二）「半甜」取景迈山古茶林与昆明火炭杨梅做 5° 液面切分；（三）「五路停留」立足 B2B 技术采购信任实证，融合《说文》小篆「五路」方印、云南「一颗印」蓝丝栏天井、彝族双菱暗纹与暖铜微火苗。</p>
-      </div>
-      <div class="note-card">
-        <h3><span>02</span>工具链与具体模型</h3>
-        <p>个人主导审美纠偏与互动网页架构 × Antigravity（Gemini 4 Neon / 自研艺术生图）× ChatGPT Web（GPT-6.2 Astra 极高/Max：小篆 Master ① 与 300g 棉纸名片实景）× DSH MCP（只读调研档）× PowerShell System.Drawing / python-pptx。</p>
-      </div>
-      <div class="note-card">
-        <h3><span>03</span>生成修改流程</h3>
-        <p>（一）四族标四轮收敛纯字骨；（二）「半甜」经双引擎飞檐进化与像素对齐；（三）「五路停留」先铺 6 件套零件试样，再由 B 切角锋芒 × C《说文》小篆合并出 Master ①，落地全套办公 VI、300g 棉纸实景与纯前端互动官网。</p>
-      </div>
-    </div>
+    <input class="sub-radio" type="radio" name="w4-sub" id="w4-sub1" checked>
+    <input class="sub-radio" type="radio" name="w4-sub" id="w4-sub2">
+    <input class="sub-radio" type="radio" name="w4-sub" id="w4-sub3">
+    <input class="sub-radio" type="radio" name="w4-sub" id="w4-sub4">
 
-    <input class="g-radio" type="radio" name="grp-w4" id="w4-g0" checked>
-    <input class="g-radio" type="radio" name="grp-w4" id="w4-g1">
-    <input class="g-radio" type="radio" name="grp-w4" id="w4-g2">
-    <input class="g-radio" type="radio" name="grp-w4" id="w4-g3">
-    <input class="g-radio" type="radio" name="grp-w4" id="w4-g4">
-    <input class="g-radio" type="radio" name="grp-w4" id="w4-g5">
-    <input class="g-radio" type="radio" name="grp-w4" id="w4-g6">
-    <input class="g-radio" type="radio" name="grp-w4" id="w4-g7">
-    <input class="g-radio" type="radio" name="grp-w4" id="w4-g8">
-    <div class="layout">
-      <div class="side-col">
-        <nav class="side" aria-label="第四次作业（一～三）分组">
-          <label class="side-item" for="w4-g0"><span class="side-idx">01</span><span class="side-name">彝族 · 火把太阳</span><span class="side-cnt">2/2</span></label>
-          <label class="side-item" for="w4-g1"><span class="side-idx">02</span><span class="side-name">傣族 · 泼水孔雀</span><span class="side-cnt">2/2</span></label>
-          <label class="side-item" for="w4-g2"><span class="side-idx">03</span><span class="side-name">白族 · 照壁扎染</span><span class="side-cnt">2/2</span></label>
-          <label class="side-item" for="w4-g3"><span class="side-idx">04</span><span class="side-name">藏族 · 赤墙日月</span><span class="side-cnt">2/2</span></label>
-          <label class="side-item" for="w4-g4"><span class="side-idx">05</span><span class="side-name">四族 · 迭代实拍</span><span class="side-cnt">6/6</span></label>
-          <label class="side-item" for="w4-g5"><span class="side-idx">06</span><span class="side-name">半甜 · 标志双格</span><span class="side-cnt">4/4</span></label>
-          <label class="side-item" for="w4-g6"><span class="side-idx">07</span><span class="side-name">半甜 · 规范实景</span><span class="side-cnt">4/4</span></label>
-          <label class="side-item" for="w4-g7"><span class="side-idx">08</span><span class="side-name">五路停留 · 印标规范</span><span class="side-cnt">4/4</span></label>
-          <label class="side-item" for="w4-g8"><span class="side-idx">09</span><span class="side-name">五路停留 · 办公 VI</span><span class="side-cnt">4/4</span></label>
-        </nav>
-        <div class="ppt-grid">
-          <a class="ppt-btn ppt-sq" href="files/w4_ethnic_logos.pptx" download="作业四（一）-民族字体标志设计-温博文.pptx" title="下载作业四（一）PPT" onclick="event.preventDefault();var a=this;fetch(a.href).then(function(r){return r.blob();}).then(function(b){var u=URL.createObjectURL(b);var l=document.createElement('a');l.href=u;l.download=a.getAttribute('download')||'w4_ethnic_logos.pptx';document.body.appendChild(l);l.click();document.body.removeChild(l);setTimeout(function(){URL.revokeObjectURL(u);},8000);}).catch(function(){location.href=a.href;});"><span class="t">PPT 1</span><span class="s">6.9 MB</span><span class="a">↓</span></a>
-          <a class="ppt-btn ppt-sq" href="files/w4_bantian_logo.pptx" download="作业四（二）-半甜字体标志设计-温博文.pptx" title="下载作业四（二）半甜 PPT" onclick="event.preventDefault();var a=this;fetch(a.href).then(function(r){return r.blob();}).then(function(b){var u=URL.createObjectURL(b);var l=document.createElement('a');l.href=u;l.download=a.getAttribute('download')||'w4_bantian_logo.pptx';document.body.appendChild(l);l.click();document.body.removeChild(l);setTimeout(function(){URL.revokeObjectURL(u);},8000);}).catch(function(){location.href=a.href;});"><span class="t">PPT 2</span><span class="s" id="ppt2-sz">2.7 MB</span><span class="a">↓</span></a>
-          <a class="ppt-btn ppt-sq" href="files/w4_wulu_vi.pptx" download="作业四（三）-五路停留品牌VI设计-温博文.pptx" title="下载作业四（三）五路停留 VI PPT" onclick="event.preventDefault();var a=this;fetch(a.href).then(function(r){return r.blob();}).then(function(b){var u=URL.createObjectURL(b);var l=document.createElement('a');l.href=u;l.download=a.getAttribute('download')||'w4_wulu_vi.pptx';document.body.appendChild(l);l.click();document.body.removeChild(l);setTimeout(function(){URL.revokeObjectURL(u);},8000);}).catch(function(){location.href=a.href;});"><span class="t">PPT 3</span><span class="s" id="ppt3-sz">2.7 MB</span><span class="a">↓</span></a>
-          <a class="ppt-btn ppt-sq wulu-live" href="wulu/index.html" target="_blank" rel="noopener" title="打开五路停留独立互动官网"><span class="t">五路官网</span><span class="s">互动体验</span><span class="a">↗</span></a>
-        </div>
-      </div>
+    <nav class="w4-subtabs" aria-label="第四次作业小作业切换">
+      <label class="w4-subtab" for="w4-sub1">
+        <div class="w4-subtab-top"><span class="w4-subtab-idx">SUB 01</span><span class="w4-subtab-pill">已完结 · 14 件</span></div>
+        <div class="w4-subtab-name">小作业一 · 云南四族字标</div>
+        <div class="w4-subtab-desc">彝 / 傣 / 白 / 藏 纯汉字标志</div>
+      </label>
+      <label class="w4-subtab" for="w4-sub2">
+        <div class="w4-subtab-top"><span class="w4-subtab-idx">SUB 02</span><span class="w4-subtab-pill">已完结 · 8 件直览</span></div>
+        <div class="w4-subtab-name">小作业二 · 「半甜」茶饮标志</div>
+        <div class="w4-subtab-desc">景迈古茶 × 火炭杨梅 全套直展</div>
+      </label>
+      <label class="w4-subtab" for="w4-sub3">
+        <div class="w4-subtab-top"><span class="w4-subtab-idx">SUB 03</span><span class="w4-subtab-pill">已完结 · 8 件 + 官网</span></div>
+        <div class="w4-subtab-name">小作业三 · 「五路停留」VI</div>
+        <div class="w4-subtab-desc">办公 VI 全览 × 网页内嵌实机</div>
+      </label>
+      <label class="w4-subtab" for="w4-sub4">
+        <div class="w4-subtab-top"><span class="w4-subtab-idx">SUB 04</span><span class="w4-subtab-pill">周四上线 · 筹备中</span></div>
+        <div class="w4-subtab-name">小作业四 · 「雲际咖啡」矩阵</div>
+        <div class="w4-subtab-desc">校企产线旗舰 + 衍生品牌族</div>
+      </label>
+    </nav>
 
-      <div class="stage">
-        <div class="group-panel skin-yi" id="w4-p0">
-          <div class="stage-head"><h2>01 彝族</h2><span class="stage-tag">十月太阳八芒 × 火把节烈焰 · 漆器三原色</span></div>
-          <div class="grid w4-pair">
-            <figure data-idx="01"><div class="art"><img src="img/w4_yi_logo.png" loading="lazy" decoding="async" alt="彝族 纯字黑白定稿 Yi v4"></div><figcaption class="fig-cap"><span class="fig-idx">01</span><span class="fig-title">纯字黑白定稿（Yi v4）：米字转八芒太阳 + 方字顶化火把焰</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="02"><div class="art w4-dark"><img src="img/w4_yi_color.png" loading="lazy" decoding="async" alt="彝族 漆器三原色配色"></div><figcaption class="fig-cap"><span class="fig-idx">02</span><span class="fig-title">漆器配色：玄黑 #181414 × 骨白 #F6F1E8 × 朱红 #D63024</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+    <div class="w4-subpanels">
+
+      <!-- ── 小作业（一）：云南四族民族字体标志 ── -->
+      <div class="w4-subpanel" id="w4-subpanel-1">
+        <div class="work-note">
+          <div class="note-card">
+            <h3><span>01</span>四族文化基因提炼</h3>
+            <p>提取云南四族最具辨识度的节庆与建筑线条做纯汉字同构：彝族十月太阳八芒与火把焰、傣族泼水双滴与孔雀眼尾、白族三坊一照壁飞檐（竖版）、藏族赤墙屋檐与日月同辉。</p>
           </div>
-          <div class="w4-note-strip"><strong>设计要点：</strong>“彝”左中“米”部收敛为几何八芒太阳星，“族”字方部顶横升腾出火把火焰，保留右上菱形漆器红印与斜切力感，是四族迭代的标杆母本。</div>
+          <div class="note-card">
+            <h3><span>02</span>去插画化字骨原则</h3>
+            <p>遵循课件去插画化规范，所有装饰纹样均收敛进汉字笔画转折或微型印章点缀，先通过 100% K 黑白稿验骨并确认 64px 缩微可辨，再铺设民族漆器/苍山/金顶配色。</p>
+          </div>
+          <div class="note-card">
+            <h3><span>03</span>四轮收敛与协同实拍</h3>
+            <p>以彝族 `v1→v4` 四轮迭代确立纯字骨母本，同步带动傣族由 `v1` 升维 `v2`；个人主导审美纠偏，借助 ChatGPT Web × Antigravity × DSH 多模型并行完成全案归档。</p>
+          </div>
         </div>
 
-        <div class="group-panel skin-dai" id="w4-p1">
-          <div class="stage-head"><h2>02 傣族</h2><span class="stage-tag">泼水节水滴 × 孔雀眼尾 · 澜沧玉青金塔配色</span></div>
-          <div class="grid w4-pair">
-            <figure data-idx="01"><div class="art"><img src="img/w4_dai_logo.png" loading="lazy" decoding="async" alt="傣族 纯字黑白定稿 Dai v2"></div><figcaption class="fig-cap"><span class="fig-idx">01</span><span class="fig-title">纯字黑白定稿（Dai v2）：底部泼水双滴 + 末笔孔雀眼回眸</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="02"><div class="art w4-dark"><img src="img/w4_dai_color.png" loading="lazy" decoding="async" alt="傣族 泼水孔雀佛塔配色"></div><figcaption class="fig-cap"><span class="fig-idx">02</span><span class="fig-title">澜沧水韵：玉青纸 #ECF7F4 × 孔雀青 #0B4F52 × 金 #CE982A</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+        <input class="g-radio" type="radio" name="grp-w4s1" id="w4s1-g0" checked>
+        <input class="g-radio" type="radio" name="grp-w4s1" id="w4s1-g1">
+        <input class="g-radio" type="radio" name="grp-w4s1" id="w4s1-g2">
+        <input class="g-radio" type="radio" name="grp-w4s1" id="w4s1-g3">
+        <input class="g-radio" type="radio" name="grp-w4s1" id="w4s1-g4">
+        <div class="layout">
+          <div class="side-col">
+            <nav class="side" aria-label="小作业一四族分组">
+              <label class="side-item" for="w4s1-g0"><span class="side-idx">01</span><span class="side-name">彝族 · 火把太阳</span><span class="side-cnt">2/2</span></label>
+              <label class="side-item" for="w4s1-g1"><span class="side-idx">02</span><span class="side-name">傣族 · 泼水孔雀</span><span class="side-cnt">2/2</span></label>
+              <label class="side-item" for="w4s1-g2"><span class="side-idx">03</span><span class="side-name">白族 · 照壁扎染</span><span class="side-cnt">2/2</span></label>
+              <label class="side-item" for="w4s1-g3"><span class="side-idx">04</span><span class="side-name">藏族 · 赤墙日月</span><span class="side-cnt">2/2</span></label>
+              <label class="side-item" for="w4s1-g4"><span class="side-idx">05</span><span class="side-name">四族 · 迭代实拍</span><span class="side-cnt">6/6</span></label>
+            </nav>
+            <a class="ppt-btn ppt-sq" href="files/w4_ethnic_logos.pptx" download="作业四（一）-民族字体标志设计-温博文.pptx" title="下载作业四（一）PPT" onclick="event.preventDefault();var a=this;fetch(a.href).then(function(r){return r.blob();}).then(function(b){var u=URL.createObjectURL(b);var l=document.createElement('a');l.href=u;l.download=a.getAttribute('download')||'w4_ethnic_logos.pptx';document.body.appendChild(l);l.click();document.body.removeChild(l);setTimeout(function(){URL.revokeObjectURL(u);},8000);}).catch(function(){location.href=a.href;});"><span class="t">PPT 1</span><span class="s">6.9 MB</span><span class="a">↓</span></a>
           </div>
-          <div class="w4-note-strip"><strong>设计要点：</strong>以贝叶经舒展弧线统一笔画起收，“傣”字底点化作飞溅水滴负形，“族”字右捺流畅拖出孔雀尾羽与点睛，避免插画堆积。</div>
-        </div>
+          <div class="stage">
+            <div class="group-panel skin-yi" id="w4s1-p0">
+              <div class="stage-head"><h2>01 彝族</h2><span class="stage-tag">十月太阳八芒 × 火把节烈焰 · 漆器三原色</span></div>
+              <div class="grid w4-pair">
+                <figure data-idx="01"><div class="art"><img src="img/w4_yi_logo.png" loading="lazy" decoding="async" alt="彝族 纯字黑白定稿 Yi v4"></div><figcaption class="fig-cap"><span class="fig-idx">01</span><span class="fig-title">纯字黑白定稿（Yi v4）：米字转八芒太阳 + 方字顶化火把焰</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="02"><div class="art w4-dark"><img src="img/w4_yi_color.png" loading="lazy" decoding="async" alt="彝族 漆器三原色配色"></div><figcaption class="fig-cap"><span class="fig-idx">02</span><span class="fig-title">漆器配色：玄黑 #181414 × 骨白 #F6F1E8 × 朱红 #D63024</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+              </div>
+              <div class="w4-note-strip"><strong>设计要点：</strong>“彝”左中“米”部收敛为几何八芒太阳星，“族”字方部顶横升腾出火把火焰，保留右上菱形漆器红印与斜切力感，是四族迭代的标杆母本。</div>
+            </div>
 
-        <div class="group-panel skin-bai" id="w4-p2">
-          <div class="stage-head"><h2>03 白族</h2><span class="stage-tag">三坊一照壁飞檐 × 大理扎染 · 蓝白粉墙配色</span></div>
-          <div class="grid w4-pair">
-            <figure data-idx="01"><div class="art"><img src="img/w4_bai_logo.png" loading="lazy" decoding="async" alt="白族 竖版黑白定稿"></div><figcaption class="fig-cap"><span class="fig-idx">01</span><span class="fig-title">竖版黑白定稿：白壁飞檐翘角 + 内嵌四瓣扎染花纹</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="02"><div class="art w4-dark"><img src="img/w4_bai_color.png" loading="lazy" decoding="async" alt="白族 扎染青瓦照壁配色"></div><figcaption class="fig-cap"><span class="fig-idx">02</span><span class="fig-title">苍山洱海：雪白照壁 #F4F7FB × 靛青 #1D4076 × 朱印 #C93F2E</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-          </div>
-          <div class="w4-note-strip"><strong>设计要点：</strong>采用竖排碑额式构图呼应白族门楼照壁；“白”字横折拉出轻盈青瓦飞檐，内部及右上方印章统一使用四瓣蝴蝶扎染菱花。</div>
-        </div>
+            <div class="group-panel skin-dai" id="w4s1-p1">
+              <div class="stage-head"><h2>02 傣族</h2><span class="stage-tag">泼水节水滴 × 孔雀眼尾 · 澜沧玉青金塔配色</span></div>
+              <div class="grid w4-pair">
+                <figure data-idx="01"><div class="art"><img src="img/w4_dai_logo.png" loading="lazy" decoding="async" alt="傣族 纯字黑白定稿 Dai v2"></div><figcaption class="fig-cap"><span class="fig-idx">01</span><span class="fig-title">纯字黑白定稿（Dai v2）：底部泼水双滴 + 末笔孔雀眼回眸</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="02"><div class="art w4-dark"><img src="img/w4_dai_color.png" loading="lazy" decoding="async" alt="傣族 泼水孔雀佛塔配色"></div><figcaption class="fig-cap"><span class="fig-idx">02</span><span class="fig-title">澜沧水韵：玉青纸 #ECF7F4 × 孔雀青 #0B4F52 × 金 #CE982A</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+              </div>
+              <div class="w4-note-strip"><strong>设计要点：</strong>以贝叶经舒展弧线统一笔画起收，“傣”字底点化作飞溅水滴负形，“族”字右捺流畅拖出孔雀尾羽与点睛，避免插画堆积。</div>
+            </div>
 
-        <div class="group-panel skin-zang" id="w4-p3">
-          <div class="stage-head"><h2>04 藏族</h2><span class="stage-tag">寺宇赤墙 × 日月同辉 × 吉祥结 · 高原红金配色</span></div>
-          <div class="grid w4-pair">
-            <figure data-idx="01"><div class="art"><img src="img/w4_zang_logo.png" loading="lazy" decoding="async" alt="藏族 纯字黑白定稿"></div><figcaption class="fig-cap"><span class="fig-idx">01</span><span class="fig-title">纯字黑白定稿：草字头日月同辉镂空 + 藏式方肩稳重骨架</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="02"><div class="art w4-dark"><img src="img/w4_zang_color.png" loading="lazy" decoding="async" alt="藏族 赤墙雪域金顶配色"></div><figcaption class="fig-cap"><span class="fig-idx">02</span><span class="fig-title">高原经幡：赤墙藏红 #721C19 × 哈达雪白 #FCF9F3 × 鎏金 #E0AD3A</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-          </div>
-          <div class="w4-note-strip"><strong>设计要点：</strong>“藏”字草头加厚呈藏式屋檐横梁，右半镂空日月同辉徽记，整体下沉稳重，右上配金顶盘长吉祥结小印。</div>
-        </div>
+            <div class="group-panel skin-bai" id="w4s1-p2">
+              <div class="stage-head"><h2>03 白族</h2><span class="stage-tag">三坊一照壁飞檐 × 大理扎染 · 蓝白粉墙配色</span></div>
+              <div class="grid w4-pair">
+                <figure data-idx="01"><div class="art"><img src="img/w4_bai_logo.png" loading="lazy" decoding="async" alt="白族 竖版黑白定稿"></div><figcaption class="fig-cap"><span class="fig-idx">01</span><span class="fig-title">竖版黑白定稿：白壁飞檐翘角 + 内嵌四瓣扎染花纹</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="02"><div class="art w4-dark"><img src="img/w4_bai_color.png" loading="lazy" decoding="async" alt="白族 扎染青瓦照壁配色"></div><figcaption class="fig-cap"><span class="fig-idx">02</span><span class="fig-title">苍山洱海：雪白照壁 #F4F7FB × 靛青 #1D4076 × 朱印 #C93F2E</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+              </div>
+              <div class="w4-note-strip"><strong>设计要点：</strong>采用竖排碑额式构图呼应白族门楼照壁；“白”字横折拉出轻盈青瓦飞檐，内部及右上方印章统一使用四瓣蝴蝶扎染菱花。</div>
+            </div>
 
-        <div class="group-panel skin-yi" id="w4-p4">
-          <div class="stage-head"><h2>05 生成修改流程与实拍</h2><span class="stage-tag">真实迭代草图演进 × 双屏多模型并行工作流实拍</span></div>
-          <div class="grid w4-drafts">
-            <figure data-idx="01"><div class="art"><img src="img/w4_draft_01.png" loading="lazy" decoding="async" alt="彝族 v1 骨架初稿"></div><figcaption class="fig-cap"><span class="fig-idx">01</span><span class="fig-title">彝族 v1｜斜切几何字骨初探，可辨但缺民族元素</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="02"><div class="art"><img src="img/w4_draft_02.png" loading="lazy" decoding="async" alt="彝族 v2 太阳星加红印"></div><figcaption class="fig-cap"><span class="fig-idx">02</span><span class="fig-title">彝族 v2｜嵌入八芒太阳与红印，节庆意象仍单薄</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="03"><div class="art"><img src="img/w4_draft_03.png" loading="lazy" decoding="async" alt="彝族 v3 火把试点"></div><figcaption class="fig-cap"><span class="fig-idx">03</span><span class="fig-title">彝族 v3｜左加火把试点，局部笔画偏繁杂</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="04"><div class="art"><img src="img/w4_draft_04.png" loading="lazy" decoding="async" alt="彝族 v4 定稿标杆"></div><figcaption class="fig-cap"><span class="fig-idx">04</span><span class="fig-title">彝族 v4｜太阳×火把双核收束，确立全组定稿标准</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="05"><div class="art"><img src="img/w4_draft_05.png" loading="lazy" decoding="async" alt="傣族 v1 初稿基线"></div><figcaption class="fig-cap"><span class="fig-idx">05</span><span class="fig-title">傣族 v1｜流线初具但缺水滴与孔雀眼，遂升维 v2</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="06"><div class="art w4-dark"><img src="img/w4_workflow_live.jpg" loading="lazy" decoding="async" alt="双屏多模型协同工作流实拍"></div><figcaption class="fig-cap"><span class="fig-idx">06</span><span class="fig-title">双屏工作流实拍：ChatGPT Web × Antigravity × DSH</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-          </div>
-          <div class="w4-note-strip"><strong>分工闭环：</strong>后续设计阶段将细节绘制与多方案变体下放给 ChatGPT Web（GPT-6.2 Astra Max），由 Antigravity（Gemini 4 Neon）做规范验收、脚本后处理与工程同步，减轻主控额度消耗。</div>
-        </div>
+            <div class="group-panel skin-zang" id="w4s1-p3">
+              <div class="stage-head"><h2>04 藏族</h2><span class="stage-tag">寺宇赤墙 × 日月同辉 × 吉祥结 · 高原红金配色</span></div>
+              <div class="grid w4-pair">
+                <figure data-idx="01"><div class="art"><img src="img/w4_zang_logo.png" loading="lazy" decoding="async" alt="藏族 纯字黑白定稿"></div><figcaption class="fig-cap"><span class="fig-idx">01</span><span class="fig-title">纯字黑白定稿：草字头日月同辉镂空 + 藏式方肩稳重骨架</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="02"><div class="art w4-dark"><img src="img/w4_zang_color.png" loading="lazy" decoding="async" alt="藏族 赤墙雪域金顶配色"></div><figcaption class="fig-cap"><span class="fig-idx">02</span><span class="fig-title">高原经幡：赤墙藏红 #721C19 × 哈达雪白 #FCF9F3 × 鎏金 #E0AD3A</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+              </div>
+              <div class="w4-note-strip"><strong>设计要点：</strong>“藏”字草头加厚呈藏式屋檐横梁，右半镂空日月同辉徽记，整体下沉稳重，右上配金顶盘长吉祥结小印。</div>
+            </div>
 
-        <div class="group-panel skin-dai" id="w4-p5">
-          <div class="stage-head"><h2>06 半甜 · 标志定稿与云开双格</h2><span class="stage-tag">景迈山世遗古茶林 × 昆明火炭杨梅 · 5° 液面斜切半实半虚</span></div>
-          <div class="grid w4-pair">
-            <figure data-idx="01"><div class="art w4-dark"><img src="img/w4_bantian_flagship.png" loading="lazy" decoding="async" alt="半甜 5°利落切分旗舰主视觉"></div><figcaption class="fig-cap"><span class="fig-idx">01</span><span class="fig-title">旗舰主视觉：5° 上浅绿 #E3F2E7 × 下浅红 #FCE8EA 切分</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="02"><div class="art w4-dark"><img src="img/w4_bantian_yunkai_dual.png" loading="lazy" decoding="async" alt="半甜 对标云开绿底反白双格"></div><figcaption class="fig-cap"><span class="fig-idx">02</span><span class="fig-title">对标《项目7：云开》绿底双格｜单标反白 × 景迈茶山线描组合</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="03"><div class="art"><img src="img/w4_bantian_raw.png" loading="lazy" decoding="async" alt="半甜 纯白原彩定稿"></div><figcaption class="fig-cap"><span class="fig-idx">03</span><span class="fig-title">纯白原彩终稿：傣/布朗飞檐翘角 × 春兰破框 × 哑光炭烧红梅</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="04"><div class="art"><img src="img/w4_bantian_mono.png" loading="lazy" decoding="async" alt="半甜 纯黑墨稿验骨"></div><figcaption class="fig-cap"><span class="fig-idx">04</span><span class="fig-title">纯黑墨稿验骨：确认「半」「舌」「甘(廿)」笔画独立辨识</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+            <div class="group-panel skin-yi" id="w4s1-p4">
+              <div class="stage-head"><h2>05 生成修改流程与实拍</h2><span class="stage-tag">真实迭代草图演进 × 双屏多模型并行工作流实拍</span></div>
+              <div class="grid w4-drafts">
+                <figure data-idx="01"><div class="art"><img src="img/w4_draft_01.png" loading="lazy" decoding="async" alt="彝族 v1 骨架初稿"></div><figcaption class="fig-cap"><span class="fig-idx">01</span><span class="fig-title">彝族 v1｜斜切几何字骨初探，可辨但缺民族元素</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="02"><div class="art"><img src="img/w4_draft_02.png" loading="lazy" decoding="async" alt="彝族 v2 太阳星加红印"></div><figcaption class="fig-cap"><span class="fig-idx">02</span><span class="fig-title">彝族 v2｜嵌入八芒太阳与红印，节庆意象仍单薄</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="03"><div class="art"><img src="img/w4_draft_03.png" loading="lazy" decoding="async" alt="彝族 v3 火把试点"></div><figcaption class="fig-cap"><span class="fig-idx">03</span><span class="fig-title">彝族 v3｜左加火把试点，局部笔画偏繁杂</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="04"><div class="art"><img src="img/w4_draft_04.png" loading="lazy" decoding="async" alt="彝族 v4 定稿标杆"></div><figcaption class="fig-cap"><span class="fig-idx">04</span><span class="fig-title">彝族 v4｜太阳×火把双核收束，确立全组定稿标准</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="05"><div class="art"><img src="img/w4_draft_05.png" loading="lazy" decoding="async" alt="傣族 v1 初稿基线"></div><figcaption class="fig-cap"><span class="fig-idx">05</span><span class="fig-title">傣族 v1｜流线初具但缺水滴与孔雀眼，遂升维 v2</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="06"><div class="art w4-dark"><img src="img/w4_workflow_live.jpg" loading="lazy" decoding="async" alt="双屏多模型协同工作流实拍"></div><figcaption class="fig-cap"><span class="fig-idx">06</span><span class="fig-title">双屏工作流实拍：ChatGPT Web × Antigravity × DSH</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+              </div>
+              <div class="w4-note-strip"><strong>分工闭环：</strong>后续设计阶段将细节绘制与多方案变体下放给 ChatGPT Web（GPT-6.2 Astra Max），由 Antigravity（Gemini 4 Neon）做规范验收、脚本后处理与工程同步。</div>
+            </div>
           </div>
-          <div class="w4-note-strip"><strong>构字核心：</strong>以微倾 5° 茶汤液面将「半甜」切分为“上实翠绿 × 下虚单线空心”，并统一采用左半兰花青雾与右半炭烧红梅剪影；「半」填实中竖水滴并将飞檐弧度对齐「甜」字骨骼。</div>
-        </div>
-
-        <div class="group-panel skin-dai" id="w4-p6">
-          <div class="stage-head"><h2>07 半甜 · 标准字、工作证与实景演进</h2><span class="stage-tag">基础黑体规范 × 竖版工作证 × 冰茶杯套 × 四阶段进化</span></div>
-          <div class="grid w4-pair">
-            <figure data-idx="01"><div class="art w4-dark"><img src="img/w4_bantian_badge.png" loading="lazy" decoding="async" alt="半甜 基础标准字与竖版工作证"></div><figcaption class="fig-cap"><span class="fig-idx">01</span><span class="fig-title">对标《云开》第10页：基础黑体规范 × 竖版「工作证」</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="02"><div class="art w4-dark"><img src="img/w4_bantian_cup.png" loading="lazy" decoding="async" alt="半甜 景迈普洱火炭杨梅冰茶杯套实景"></div><figcaption class="fig-cap"><span class="fig-idx">02</span><span class="fig-title">实景落地：磨砂冰茶杯 × 纸质杯套单印「半甜」</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="03"><div class="art w4-dark"><img src="img/w4_bantian_soft.png" loading="lazy" decoding="async" alt="半甜 柔雾渐变双半底板"></div><figcaption class="fig-cap"><span class="fig-idx">03</span><span class="fig-title">备选延展：同轴柔雾渐变上浅绿下浅红底板</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="04"><div class="art w4-dark"><img src="img/w4_bantian_evolution.png" loading="lazy" decoding="async" alt="半甜 四轮迭代演进对比"></div><figcaption class="fig-cap"><span class="fig-idx">04</span><span class="fig-title">迭代复盘：v4 淘汰 → v5 淘汰 → 方案 A 初版 → 终选 ② 定稿</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-          </div>
-          <div class="w4-note-strip"><strong>交付进度：</strong>至此第四次作业已完成 <strong>3/4</strong>（民族字体标志 + 「半甜」品牌字标 + 「五路停留」品牌 VI 与独立官网），接下来将继续完成「雲际咖啡」系列收尾。</div>
-        </div>
-
-        <div class="group-panel skin-wulu" id="w4-p7">
-          <div class="stage-head"><h2>08 五路停留 · 印标定稿与规范体系</h2><span class="stage-tag">《说文》小篆方印 × 38/62 一颗印模数 × 温润霁蓝五色 × 6 件套零件库</span></div>
-          <div class="grid w4-pair">
-            <figure data-idx="01"><div class="art w4-dark"><img src="img/w4_wulu_brand.png" loading="lazy" decoding="async" alt="五路停留 旗舰定稿三态总览"></div><figcaption class="fig-cap"><span class="fig-idx">01</span><span class="fig-title">旗舰定稿（Master ①）：宣纸正彩 × 霁蓝反白 × 纯黑墨稿验骨</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="02"><div class="art w4-dark"><img src="img/w4_wulu_grid.png" loading="lazy" decoding="async" alt="五路停留 VI 基础规范与 6 件套零件库"></div><figcaption class="fig-cap"><span class="fig-idx">02</span><span class="fig-title">VI 基础规范：38/62 模数、③ 温润霁蓝五色、12mm 缩微与 6 件套</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="03"><div class="art w4-dark"><img src="img/w4_wulu_web.png" loading="lazy" decoding="async" alt="五路停留 纯前端独立互动官网实机界面预览"></div><figcaption class="fig-cap"><span class="fig-idx">03</span><span class="fig-title">纯前端互动官网 wulu/index.html 实机预览：交付签收台 × 缩微压测</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="04"><div class="art w4-dark"><img src="img/w4_wulu_evolution.png" loading="lazy" decoding="async" alt="五路停留 四阶段迭代演进复盘"></div><figcaption class="fig-cap"><span class="fig-idx">04</span><span class="fig-title">迭代复盘：方案 A 金石 → B 切角微火苗 → C 说文小篆 → Master ①</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-          </div>
-          <div class="w4-note-strip"><strong>独立官网已上线：</strong>点击 <a href="wulu/index.html" target="_blank" rel="noopener" style="color:#8EB2EE;font-weight:700;text-decoration:underline;">打开「五路停留」纯前端独立互动品牌官网 ↗</a>（支持宣纸/夜间切换、客户端交付盖章签收、16–128px 缩微实时压测与色号一键复制）。</div>
-        </div>
-
-        <div class="group-panel skin-wulu" id="w4-p8">
-          <div class="stage-head"><h2>09 五路停留 · 办公 VI 应用与实景落地</h2><span class="stage-tag">300g 棉纸压凹名片实景 × 90×54mm 工程规范 × A2 双海报 × 办公大屏横幅</span></div>
-          <div class="grid w4-pair">
-            <figure data-idx="01"><div class="art w4-dark"><img src="img/w4_wulu_card.png" loading="lazy" decoding="async" alt="五路停留 90×54mm 双面商务名片工程规范"></div><figcaption class="fig-cap"><span class="fig-idx">01</span><span class="fig-title">办公应用（一）：90×54mm 双面名片规范与 1C 专色压凹工艺单</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="02"><div class="art w4-dark"><img src="img/w4_wulu_mockup.png" loading="lazy" decoding="async" alt="五路停留 300g 厚棉纸双面名片摄影级实景"></div><figcaption class="fig-cap"><span class="fig-idx">02</span><span class="fig-title">300g 特种棉纸双面名片实景（正反压凹主标 × 满版双菱暗纹）</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="03"><div class="art w4-dark"><img src="img/w4_wulu_poster.png" loading="lazy" decoding="async" alt="五路停留 A2 竖版品牌双海报展板"></div><figcaption class="fig-cap"><span class="fig-idx">03</span><span class="fig-title">办公应用（二）：A2 竖版双海报（深锚蓝视觉锤 × 宣纸留白版）</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-            <figure data-idx="04"><div class="art w4-dark"><img src="img/w4_wulu_banner.png" loading="lazy" decoding="async" alt="五路停留 1920×480 会议室与迎宾大屏横幅"></div><figcaption class="fig-cap"><span class="fig-idx">04</span><span class="fig-title">办公应用（三）：会议室与迎宾大屏横幅（单帧全信息直达）</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
-          </div>
-          <div class="w4-note-strip"><strong>交付进度 3/4：</strong>「五路停留」品牌 VI 全套规范、办公延展、摄影实景与 <a href="wulu/index.html" target="_blank" rel="noopener" style="color:#8EB2EE;font-weight:700;text-decoration:underline;">独立互动官网 wulu/index.html ↗</a> 均已验收上线，接下来收尾「雲际咖啡」系列（4/4）。</div>
         </div>
       </div>
+
+      <!-- ── 小作业（二）：「半甜」字体标志与标准字 ── -->
+      <div class="w4-subpanel" id="w4-subpanel-2">
+        <div class="work-note">
+          <div class="note-card">
+            <h3><span>01</span>风物取象与去糖腻</h3>
+            <p>摒弃奶茶店廉价甜腻粉调，选取云南景迈山世遗古茶林（布朗/傣族栽培 · 自带春兰香）配昆明火炭杨梅（汪曾祺《昆明的雨》风物锚点），立住高辨识度茶青×炭烧红梅配色。</p>
+          </div>
+          <div class="note-card">
+            <h3><span>02</span>5° 液面切分造字</h3>
+            <p>以微斜 5° 茶汤液面将「半甜」切分为上实翠绿、下转建筑单线空心；「半」填实中竖水滴并将飞檐弧度对齐「甜」字骨骼，融入左半兰花青雾与右半红梅剪影。</p>
+          </div>
+          <div class="note-card">
+            <h3><span>03</span>对标《项目7：云开》落地</h3>
+            <p>先后淘汰 `v4` 胖硬卡通与 `v5` 平淡毛笔，由 `LockBits` 像素级锁定双半切分与云开绿底反白双格，并完整延展基础黑体标准字、竖版门店工作证与冰茶杯套实景。</p>
+          </div>
+        </div>
+
+        <input class="g-radio" type="radio" name="grp-w4s2" id="w4s2-all" checked>
+        <input class="g-radio" type="radio" name="grp-w4s2" id="w4s2-g1">
+        <input class="g-radio" type="radio" name="grp-w4s2" id="w4s2-g2">
+        <div class="layout">
+          <div class="side-col">
+            <nav class="side" aria-label="小作业二半甜分组">
+              <label class="side-item" for="w4s2-all"><span class="side-idx">00</span><span class="side-name">全套展板直览</span><span class="side-cnt">8/8</span></label>
+              <label class="side-item" for="w4s2-g1"><span class="side-idx">01</span><span class="side-name">标志定稿双格</span><span class="side-cnt">4/4</span></label>
+              <label class="side-item" for="w4s2-g2"><span class="side-idx">02</span><span class="side-name">规范工作证杯套</span><span class="side-cnt">4/4</span></label>
+            </nav>
+            <a class="ppt-btn ppt-sq" href="files/w4_bantian_logo.pptx" download="作业四（二）-半甜字体标志设计-温博文.pptx" title="下载作业四（二）半甜 PPT" onclick="event.preventDefault();var a=this;fetch(a.href).then(function(r){return r.blob();}).then(function(b){var u=URL.createObjectURL(b);var l=document.createElement('a');l.href=u;l.download=a.getAttribute('download')||'w4_bantian_logo.pptx';document.body.appendChild(l);l.click();document.body.removeChild(l);setTimeout(function(){URL.revokeObjectURL(u);},8000);}).catch(function(){location.href=a.href;});"><span class="t">PPT 2</span><span class="s" id="ppt2-sz">2.7 MB</span><span class="a">↓</span></a>
+          </div>
+          <div class="stage">
+            <div class="group-panel skin-dai" id="w4s2-p1">
+              <div class="stage-head"><h2>01 半甜 · 标志定稿与《云开》绿底双格</h2><span class="stage-tag">5° 液面斜切半实半虚 × 纯白原彩 × 纯黑墨稿验骨</span></div>
+              <div class="grid w4-pair">
+                <figure data-idx="01"><div class="art w4-dark"><img src="img/w4_bantian_flagship.png" loading="lazy" decoding="async" alt="半甜 5°利落切分旗舰主视觉"></div><figcaption class="fig-cap"><span class="fig-idx">01</span><span class="fig-title">旗舰主视觉：5° 上浅绿 #E3F2E7 × 下浅红 #FCE8EA 切分</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="02"><div class="art w4-dark"><img src="img/w4_bantian_yunkai_dual.png" loading="lazy" decoding="async" alt="半甜 对标云开绿底反白双格"></div><figcaption class="fig-cap"><span class="fig-idx">02</span><span class="fig-title">对标《项目7：云开》绿底双格｜单标反白 × 景迈茶山线描组合</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="03"><div class="art"><img src="img/w4_bantian_raw.png" loading="lazy" decoding="async" alt="半甜 纯白原彩定稿"></div><figcaption class="fig-cap"><span class="fig-idx">03</span><span class="fig-title">纯白原彩终稿：傣/布朗飞檐翘角 × 春兰破框 × 哑光炭烧红梅</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="04"><div class="art"><img src="img/w4_bantian_mono.png" loading="lazy" decoding="async" alt="半甜 纯黑墨稿验骨"></div><figcaption class="fig-cap"><span class="fig-idx">04</span><span class="fig-title">纯黑墨稿验骨：确认「半」「舌」「甘(廿)」笔画独立辨识</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+              </div>
+              <div class="w4-note-strip"><strong>构字核心：</strong>以微倾 5° 茶汤液面切分「半甜」上下实虚对比，「半」字填实中竖水滴并将飞檐弧度对齐「甜」字骨骼。</div>
+            </div>
+
+            <div class="group-panel skin-dai" id="w4s2-p2">
+              <div class="stage-head"><h2>02 半甜 · 标准字规范、门店工作证与杯套实景</h2><span class="stage-tag">基础黑体全称与简称 × 竖版工作证 × 冰茶杯套 × 四轮进化复盘</span></div>
+              <div class="grid w4-pair">
+                <figure data-idx="05"><div class="art w4-dark"><img src="img/w4_bantian_badge.png" loading="lazy" decoding="async" alt="半甜 基础标准字与竖版工作证"></div><figcaption class="fig-cap"><span class="fig-idx">05</span><span class="fig-title">对标《云开》第10页：基础黑体规范 × 竖版「工作证」</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="06"><div class="art w4-dark"><img src="img/w4_bantian_cup.png" loading="lazy" decoding="async" alt="半甜 景迈普洱火炭杨梅冰茶杯套实景"></div><figcaption class="fig-cap"><span class="fig-idx">06</span><span class="fig-title">实景落地：磨砂冰茶杯 × 纸质杯套单印「半甜」</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="07"><div class="art w4-dark"><img src="img/w4_bantian_soft.png" loading="lazy" decoding="async" alt="半甜 柔雾渐变双半底板"></div><figcaption class="fig-cap"><span class="fig-idx">07</span><span class="fig-title">备选延展：同轴柔雾渐变上浅绿下浅红底板</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="08"><div class="art w4-dark"><img src="img/w4_bantian_evolution.png" loading="lazy" decoding="async" alt="半甜 四轮迭代演进对比"></div><figcaption class="fig-cap"><span class="fig-idx">08</span><span class="fig-title">迭代复盘：v4 淘汰 → v5 淘汰 → 方案 A 初版 → 终选 ② 定稿</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+              </div>
+              <div class="w4-note-strip"><strong>网页直展：</strong>本页直接展示「半甜」全套 8 张原图与工艺说明，点击任意卡片即可全屏放大细节，无需下载 PPT 也能完整审阅。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 小作业（三）：「五路停留」品牌 VI 与互动官网 ── -->
+      <div class="w4-subpanel" id="w4-subpanel-3">
+        <div class="work-note">
+          <div class="note-card">
+            <h3><span>01</span>B2B 采购信任调研</h3>
+            <p>基于 Stanford 46.1% / SIGCHI / 36氪 / 广西税务招标与 Pieters 眼动研究，明确 30–45 岁企业主痛点为「1 秒认出网络开发 + 源码可交付感」，主动避开低信任暗黑炫酷与杂乱堆砌。</p>
+          </div>
+          <div class="note-card">
+            <h3><span>02</span>说文小篆 × 6 件套零件</h3>
+            <p>「五路」严守《说文》上五弧交 38%、下路左高右低 62%，收进 45°「一颗印」切角方印；建立古籍蓝丝栏 6×6px 天井、彝族双菱暗纹、几何彩云、16px 暖铜微火苗与 ③ 温润霁蓝五色。</p>
+          </div>
+          <div class="note-card">
+            <h3><span>03</span>VI 全落地与网页直展</h3>
+            <p>经 A → B → C → Master ① 合并精修，完成 300g 棉纸压凹名片实景（GPT-6.2 Astra Max）、A2 双海报、办公大屏横幅与零后端独立官网，下方既可直览 8 张展板，亦可直接体验嵌入实机。</p>
+          </div>
+        </div>
+
+        <input class="g-radio" type="radio" name="grp-w4s3" id="w4s3-all" checked>
+        <input class="g-radio" type="radio" name="grp-w4s3" id="w4s3-g1">
+        <input class="g-radio" type="radio" name="grp-w4s3" id="w4s3-g2">
+        <input class="g-radio" type="radio" name="grp-w4s3" id="w4s3-g3">
+        <div class="layout">
+          <div class="side-col">
+            <nav class="side" aria-label="小作业三五路停留分组">
+              <label class="side-item" for="w4s3-all"><span class="side-idx">00</span><span class="side-name">全套 VI 直览</span><span class="side-cnt">8/8</span></label>
+              <label class="side-item" for="w4s3-g1"><span class="side-idx">01</span><span class="side-name">印标与规范体系</span><span class="side-cnt">4/4</span></label>
+              <label class="side-item" for="w4s3-g2"><span class="side-idx">02</span><span class="side-name">办公 VI 与实景</span><span class="side-cnt">4/4</span></label>
+              <label class="side-item" for="w4s3-g3"><span class="side-idx">03</span><span class="side-name">互动官网实机</span><span class="side-cnt">LIVE</span></label>
+            </nav>
+            <div class="ppt-grid">
+              <a class="ppt-btn ppt-sq" href="files/w4_wulu_vi.pptx" download="作业四（三）-五路停留品牌VI设计-温博文.pptx" title="下载作业四（三）五路停留 VI PPT" onclick="event.preventDefault();var a=this;fetch(a.href).then(function(r){return r.blob();}).then(function(b){var u=URL.createObjectURL(b);var l=document.createElement('a');l.href=u;l.download=a.getAttribute('download')||'w4_wulu_vi.pptx';document.body.appendChild(l);l.click();document.body.removeChild(l);setTimeout(function(){URL.revokeObjectURL(u);},8000);}).catch(function(){location.href=a.href;});"><span class="t">PPT 3</span><span class="s" id="ppt3-sz">2.7 MB</span><span class="a">↓</span></a>
+              <a class="ppt-btn ppt-sq wulu-live" href="wulu/index.html" target="_blank" rel="noopener" title="新窗口全屏打开五路停留官网"><span class="t">五路官网</span><span class="s">新窗打开</span><span class="a">↗</span></a>
+            </div>
+          </div>
+          <div class="stage">
+            <div class="group-panel skin-wulu" id="w4s3-p1">
+              <div class="stage-head"><h2>01 五路停留 · 印标定稿与规范体系</h2><span class="stage-tag">Master ① 三态总览 × 38/62 一颗印模数 × ③ 温润霁蓝 × 四阶段迭代</span></div>
+              <div class="grid w4-pair">
+                <figure data-idx="01"><div class="art w4-dark"><img src="img/w4_wulu_brand.png" loading="lazy" decoding="async" alt="五路停留 旗舰定稿三态总览"></div><figcaption class="fig-cap"><span class="fig-idx">01</span><span class="fig-title">旗舰定稿（Master ①）：宣纸正彩 × 霁蓝反白 × 纯黑墨稿验骨</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="02"><div class="art w4-dark"><img src="img/w4_wulu_grid.png" loading="lazy" decoding="async" alt="五路停留 VI 基础规范与 6 件套零件库"></div><figcaption class="fig-cap"><span class="fig-idx">02</span><span class="fig-title">VI 基础规范：38/62 模数、③ 温润霁蓝五色、12mm 缩微与 6 件套</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="03"><div class="art w4-dark"><img src="img/w4_wulu_web.png" loading="lazy" decoding="async" alt="五路停留 纯前端独立互动官网实机界面预览"></div><figcaption class="fig-cap"><span class="fig-idx">03</span><span class="fig-title">纯前端互动官网 wulu/index.html 预览：交付签收台 × 缩微压测</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="04"><div class="art w4-dark"><img src="img/w4_wulu_evolution.png" loading="lazy" decoding="async" alt="五路停留 四阶段迭代演进复盘"></div><figcaption class="fig-cap"><span class="fig-idx">04</span><span class="fig-title">迭代复盘：方案 A 金石 → B 切角微火苗 → C 说文小篆 → Master ①</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+              </div>
+              <div class="w4-note-strip"><strong>实时交互体验：</strong>点击左侧 <strong>「03 互动官网实机 LIVE」</strong> 可直接在本网页内嵌操作真实网站，或点击 <a href="wulu/index.html" target="_blank" rel="noopener" style="color:#8EB2EE;font-weight:700;text-decoration:underline;">新窗口打开 wulu/index.html ↗</a>。</div>
+            </div>
+
+            <div class="group-panel skin-wulu" id="w4s3-p2">
+              <div class="stage-head"><h2>02 五路停留 · 办公 VI 应用与摄影实景</h2><span class="stage-tag">90×54mm 工程规范 × 300g 棉纸压凹实景 × A2 双海报 × 办公大屏横幅</span></div>
+              <div class="grid w4-pair">
+                <figure data-idx="05"><div class="art w4-dark"><img src="img/w4_wulu_card.png" loading="lazy" decoding="async" alt="五路停留 90×54mm 双面商务名片工程规范"></div><figcaption class="fig-cap"><span class="fig-idx">05</span><span class="fig-title">办公应用（一）：90×54mm 双面名片规范与 1C 专色压凹工艺单</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="06"><div class="art w4-dark"><img src="img/w4_wulu_mockup.png" loading="lazy" decoding="async" alt="五路停留 300g 厚棉纸双面名片摄影级实景"></div><figcaption class="fig-cap"><span class="fig-idx">06</span><span class="fig-title">300g 特种棉纸双面名片实景（正反压凹主标 × 满版双菱暗纹）</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="07"><div class="art w4-dark"><img src="img/w4_wulu_poster.png" loading="lazy" decoding="async" alt="五路停留 A2 竖版品牌双海报展板"></div><figcaption class="fig-cap"><span class="fig-idx">07</span><span class="fig-title">办公应用（二）：A2 竖版双海报（深锚蓝视觉锤 × 宣纸留白版）</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="08"><div class="art w4-dark"><img src="img/w4_wulu_banner.png" loading="lazy" decoding="async" alt="五路停留 1920×480 会议室与迎宾大屏横幅"></div><figcaption class="fig-cap"><span class="fig-idx">08</span><span class="fig-title">办公应用（三）：会议室与迎宾大屏横幅（单帧全信息直达）</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+              </div>
+            </div>
+
+            <div class="group-panel skin-wulu" id="w4s3-p3">
+              <div class="stage-head"><h2>03 五路停留 · 纯前端独立官网实机嵌入展示</h2><span class="stage-tag">wulu/index.html 内嵌交互展厅（支持签收台盖章、切肤与缩微滑块）</span></div>
+              <div class="w4-live-frame">
+                <div class="w4-live-bar">
+                  <div class="w4-live-dots">
+                    <span style="background:#C85A32;"></span>
+                    <span style="background:#E0AD3A;"></span>
+                    <span style="background:#48A868;"></span>
+                  </div>
+                  <span class="w4-live-url">wulu/index.html · 独立互动官网实机运行中</span>
+                  <a class="w4-live-pop" href="wulu/index.html" target="_blank" rel="noopener">全屏新窗口打开 ↗</a>
+                </div>
+                <iframe src="wulu/index.html" loading="lazy" title="五路停留纯前端独立互动官网"></iframe>
+              </div>
+              <div class="w4-note-strip"><strong>实机操作说明：</strong>上方为真实可交互网页，可直接点击切换「企业官网重构 / 供应链中台 / 校企数字展厅」、点击橙色<strong>「核验通过 · 盖章签收」</strong>盖出蓝色「五路」印戳，并拖动《线构成》16–128px 缩微滑块或一键复制 HEX 色号。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 小作业（四）：「雲际咖啡」与校企衍生品牌矩阵（周四收尾预告） ── -->
+      <div class="w4-subpanel" id="w4-subpanel-4">
+        <div class="stub" style="min-height:360px;">
+          <span class="stub-badge">4 / 4 · SCHEDULED FOR THURSDAY</span>
+          <h3>小作业四｜「雲际咖啡」与校企产品品牌矩阵</h3>
+          <p>立足 <strong>际格投资集团 · 芷兰生物医药产业园（云南德宏盈江）</strong> 真实校企产品线，计划先重点打穿 1 个旗舰商业切口，再结合大作业二积累的 7 族云南民族纹样按「一产品一民族」轻量构建其余 13 个衍生子品牌（预计周四完成并推进总展厅 4/4 收尾）。</p>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -1098,6 +1320,13 @@ footer{
       var tabs = document.querySelector('.work-tabs');
       if (tabs && window.scrollY > tabs.offsetTop + 20) {
         window.scrollTo({ top: tabs.offsetTop - 16, behavior: 'smooth' });
+      }
+    }
+    if (e.target.classList.contains('sub-radio')) {
+      sync();
+      var sub = document.querySelector('.w4-subtabs');
+      if (sub && window.scrollY > sub.offsetTop + 20) {
+        window.scrollTo({ top: sub.offsetTop - 78, behavior: 'smooth' });
       }
     }
   });
@@ -1204,8 +1433,22 @@ footer{
   document.addEventListener('click', function(e){
     var fig = e.target.closest('.grid figure');
     if (!fig) return;
-    var scope = fig.closest('.group-panel') || fig.closest('.work') || document;
-    var figs = Array.prototype.slice.call(scope.querySelectorAll('.grid figure'));
+    var stage = fig.closest('.stage');
+    var figs = [];
+    if (stage) {
+      var visiblePanels = Array.prototype.slice.call(stage.querySelectorAll('.group-panel')).filter(function(p){
+        return getComputedStyle(p).display !== 'none';
+      });
+      if (visiblePanels.length > 1) {
+        visiblePanels.forEach(function(p){
+          figs = figs.concat(Array.prototype.slice.call(p.querySelectorAll('.grid figure')));
+        });
+      }
+    }
+    if (!figs.length) {
+      var scope = fig.closest('.group-panel') || fig.closest('.work') || document;
+      figs = Array.prototype.slice.call(scope.querySelectorAll('.grid figure'));
+    }
     var list = figs.map(function(f){
       var img = f.querySelector('.art img');
       var cap = f.querySelector('.fig-title');
