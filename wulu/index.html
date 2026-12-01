@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五路停留 · 网络开发｜可靠企业级网站与 Web 应用工程交付</title>
+<meta name="description" content="五路停留（WULU STAY ENGINEERING）— 面向技术评估者与企业主的网站与 Web 应用工程开发工作室。源码镜像、部署手册、OpenAPI 契约与设计系统全链路交付。">
+<link rel="icon" type="image/png" href="assets/wulu_seal_pos.png">
+<style>
+/* ════════════════════════════════════════════════════════════════
+   ③ 号「温润霁蓝」五色设计系统 · 宣纸昼间 / 深锚夜间双态皮肤
+   ════════════════════════════════════════════════════════════════ */
+:root{
+  --bg: #F6F4EC;
+  --surface: #FFFFFF;
+  --surface-alt: #ECEFE9;
+  --mist: #E3E9F3;
+  --jilan: #395B99;
+  --anchor: #1C2E4A;
+  --ink: #1C2E4A;
+  --muted: #55667E;
+  --line: rgba(57, 91, 153, .22);
+  --line-strong: rgba(57, 91, 153, .52);
+  --copper: #C85A32;
+  --copper-soft: rgba(200, 90, 50, .10);
+  --shadow: 0 10px 32px rgba(28, 46, 74, .08);
+  --nav-bg: rgba(57, 91, 153, .97);
+  --diamond-opacity: .065;
+  --mono: ui-monospace, "Cascadia Code", "Consolas", monospace;
+  --sans: "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+html[data-theme="night"]{
+  --bg: #141D2E;
+  --surface: #1C2E4A;
+  --surface-alt: #23385A;
+  --mist: rgba(227, 233, 243, .10);
+  --jilan: #4E78C4;
+  --anchor: #F6F4EC;
+  --ink: #F6F4EC;
+  --muted: #B6C6E0;
+  --line: rgba(227, 233, 243, .18);
+  --line-strong: rgba(142, 178, 238, .48);
+  --copper: #E0744D;
+  --copper-soft: rgba(224, 116, 77, .16);
+  --shadow: 0 14px 40px rgba(6, 10, 18, .45);
+  --nav-bg: rgba(20, 29, 46, .95);
+}
+
+*, *::before, *::after{ box-sizing: border-box; margin: 0; padding: 0; }
+html{ scroll-behavior: smooth; }
+body{
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background .35s var(--ease), color .35s var(--ease);
+  overflow-x: hidden;
+}
+
+/* 顶部导航栏：7% 彝族双菱暗纹 */
+.topbar{
+  position: sticky; top: 0; z-index: 900;
+  background: var(--nav-bg);
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(12px);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='1.2'%3E%3Cpolygon points='24,6 42,24 24,42 6,24'/%3E%3Cpolygon points='24,14 34,24 24,34 14,24'/%3E%3C/g%3E%3C/svg%3E");
+}
+.nav-inner{
+  max-width: 1240px; margin: 0 auto;
+  padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand-link{
+  display: inline-flex; align-items: center; gap: 12px;
+  color: #FFFFFF; text-decoration: none; font-weight: 700;
+}
+.brand-link img{ width: 38px; height: 38px; display: block; border-radius: 6px; }
+.brand-title{ font-size: 16px; letter-spacing: .04em; line-height: 1.2; }
+.brand-sub{ display: block; font-family: var(--mono); font-size: 10px; color: #C9D8F2; letter-spacing: .12em; font-weight: 500; }
+
+.nav-links{
+  display: flex; align-items: center; gap: 6px;
+}
+.nav-links a{
+  color: rgba(255,255,255,.86); text-decoration: none; font-size: 13.5px;
+  padding: 7px 13px; border-radius: 8px;
+  transition: background .2s, color .2s;
+}
+.nav-links a:hover{ background: rgba(255,255,255,.12); color: #FFFFFF; }
+
+.nav-actions{
+  display: flex; align-items: center; gap: 10px;
+}
+.btn-back{
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 13px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.26);
+  color: #FFFFFF; text-decoration: none; font-size: 12.5px;
+  transition: background .2s, border-color .2s;
+}
+.btn-back:hover{ background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.5); }
+.theme-btn{
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 13px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.28);
+  background: rgba(28, 46, 74, .55);
+  color: #FFFFFF; font-size: 12.5px; font-family: inherit; cursor: pointer;
+  transition: all .2s;
+}
+.theme-btn:hover{ background: rgba(255,255,255,.16); }
+
+/* 版心与章节通用 */
+.wrap{ max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+section{ padding: 64px 0; }
+.sec-head{
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 16px; margin-bottom: 30px;
+  padding-bottom: 16px; border-bottom: 1px solid var(--line);
+}
+.eyebrow{
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: .16em;
+  color: var(--copper); text-transform: uppercase; font-weight: 700;
+}
+.sec-title{ font-size: clamp(24px, 3vw, 32px); font-weight: 700; letter-spacing: .01em; margin-top: 4px; }
+.sec-desc{ color: var(--muted); font-size: 14px; max-width: 560px; }
+
+/* ════════════════════════════════════════════════════════════════
+   首屏 HERO + 交互式「交付与版本签收台」
+   ════════════════════════════════════════════════════════════════ */
+.hero{ padding: 54px 0 64px; }
+.hero-grid{
+  display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+  gap: 40px; align-items: center;
+}
+.hero-lockup{
+  display: inline-flex; align-items: center;
+  padding: 12px 18px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--line);
+  margin-bottom: 22px; box-shadow: var(--shadow);
+}
+.hero-lockup img{ height: 56px; width: auto; display: block; }
+.hero h1{
+  font-size: clamp(34px, 4.4vw, 52px); line-height: 1.14;
+  font-weight: 800; letter-spacing: -.01em; margin-bottom: 16px;
+}
+.hero-lead{
+  font-size: 16px; color: var(--muted); max-width: 510px; margin-bottom: 26px;
+}
+.hero-lead strong{ color: var(--ink); font-weight: 700; }
+
+.cta-row{ display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+.btn{
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 22px; border-radius: 10px;
+  font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
+  border: 1px solid transparent; transition: all .22s var(--ease); font-family: inherit;
+}
+.btn-primary{ background: var(--jilan); color: #FFFFFF; }
+.btn-primary:hover{ filter: brightness(1.08); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(57,91,153,.28); }
+.btn-outline{ background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.btn-outline:hover{ border-color: var(--jilan); background: var(--mist); }
+
+.cloud-divider{
+  width: 100%; max-width: 440px; display: block; color: var(--jilan); opacity: .78;
+}
+.hero-metrics{
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 22px;
+}
+.metric-box{
+  padding: 12px 14px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--line);
+}
+.metric-box .v{ font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--jilan); }
+.metric-box .k{ font-size: 12px; color: var(--muted); }
+
+/* 右侧交互签收台 Workbench */
+.workbench{
+  background: var(--surface);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.wb-head{
+  background: #1C2E4A; color: #FFFFFF;
+  padding: 16px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.wb-head-title{ font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.wb-tabs{ display: flex; flex-wrap: wrap; gap: 6px; }
+.wb-tab{
+  padding: 6px 12px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.22);
+  background: transparent; color: #C9D8F2;
+  font-size: 12px; font-family: var(--mono); cursor: pointer;
+  transition: all .2s;
+}
+.wb-tab:hover{ border-color: rgba(255,255,255,.55); color: #FFFFFF; }
+.wb-tab.active{ background: #395B99; color: #FFFFFF; border-color: #7FA5E6; font-weight: 700; }
+
+.wb-body{ padding: 22px 22px 20px; }
+.wb-meta-row{
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 16px; font-family: var(--mono); font-size: 12px; color: var(--muted);
+}
+.wb-tag{
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  background: var(--mist); color: var(--jilan); font-weight: 700;
+}
+
+/* 宋明古籍蓝丝栏 + 6x6px 一颗印天井断线 */
+.courtyard-grid{
+  position: relative;
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 18px 22px;
+  padding: 18px 10px;
+}
+/* 4 条退让交叉点的蓝丝栏断线，严格围出中央 6x6px 天井 */
+.courtyard-grid .cy-line{ position: absolute; background: var(--line-strong); pointer-events: none; }
+.courtyard-grid .cy-l{ left: 8px; right: calc(50% + 7px); top: 50%; height: 1.5px; transform: translateY(-50%); }
+.courtyard-grid .cy-r{ left: calc(50% + 7px); right: 8px; top: 50%; height: 1.5px; transform: translateY(-50%); }
+.courtyard-grid .cy-t{ top: 10px; bottom: calc(50% + 7px); left: 50%; width: 1.5px; transform: translateX(-50%); }
+.courtyard-grid .cy-b{ top: calc(50% + 7px); bottom: 10px; left: 50%; width: 1.5px; transform: translateX(-50%); }
+.courtyard-grid .cy-well{
+  position: absolute; left: 50%; top: 50%; width: 6px; height: 6px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--copper); opacity: .75; pointer-events: none;
+}
+
+.cy-cell{
+  padding: 10px 12px; border-radius: 10px;
+  transition: background .2s;
+}
+.cy-cell:hover{ background: var(--mist); }
+.cy-title{
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14.5px; font-weight: 700; margin-bottom: 4px;
+}
+.cy-sub{ font-size: 12.5px; color: var(--muted); padding-left: 24px; }
+
+/* 底部盖章签收条 */
+.sign-bar{
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1.5px solid var(--line-strong);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  transition: border-color .25s, background .25s;
+}
+.sign-bar.signed{
+  border-color: var(--copper);
+  background: var(--copper-soft);
+}
+.sign-info{ flex: 1; min-width: 210px; }
+.sign-status{
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 700;
+}
+.sign-log{ font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.sign-actions{ display: flex; align-items: center; gap: 12px; }
+.stamp-seal{
+  width: 48px; height: 48px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px dashed var(--line-strong); opacity: .35;
+  transform: scale(.9) rotate(-8deg);
+  transition: all .35s var(--ease);
+}
+.sign-bar.signed .stamp-seal{
+  opacity: 1; border-style: solid; border-color: var(--copper);
+  transform: scale(1) rotate(0deg);
+}
+.stamp-seal img{ width: 40px; height: 40px; display: block; border-radius: 5px; }
+.btn-stamp{
+  padding: 9px 16px; border-radius: 9px; border: 1px solid var(--copper);
+  background: var(--copper); color: #FFFFFF;
+  font-size: 13px; font-weight: 700; font-family: inherit; cursor: pointer;
+  transition: transform .18s, filter .18s;
+}
+.btn-stamp:hover{ filter: brightness(1.06); transform: translateY(-1px); }
+.sign-bar.signed .btn-stamp{
+  background: transparent; color: var(--copper);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   办公 VI 实景展廊
+   ════════════════════════════════════════════════════════════════ */
+.vi-grid{
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px;
+}
+.vi-card{
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 14px; overflow: hidden; cursor: zoom-in;
+  box-shadow: var(--shadow); transition: transform .25s var(--ease), border-color .25s;
+}
+.vi-card:hover{ transform: translateY(-4px); border-color: var(--jilan); }
+.vi-card.wide{ grid-column: 1 / -1; }
+.vi-thumb{
+  background: #ECEFF5; aspect-ratio: 3 / 2; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.vi-card.wide .vi-thumb{ aspect-ratio: 16 / 8.8; }
+.vi-thumb img{ width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s var(--ease); }
+.vi-card:not(.wide) .vi-thumb img{ object-fit: contain; background: #ECEFF5; }
+.vi-card:hover .vi-thumb img{ transform: scale(1.02); }
+.vi-cap{
+  padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border-top: 1px solid var(--line);
+}
+.vi-cap h3{ font-size: 15px; font-weight: 700; }
+.vi-cap p{ font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.vi-cap span{ font-family: var(--mono); font-size: 11px; color: var(--jilan); flex-shrink: 0; }
+
+/* ════════════════════════════════════════════════════════════════
+   《线构成》设计系统数字手册（三态切换 + 缩微压测 + 五色 + 6件套）
+   ════════════════════════════════════════════════════════════════ */
+.ds-top-grid{
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 22px; margin-bottom: 24px;
+}
+.panel{
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 16px; padding: 24px; box-shadow: var(--shadow);
+}
+.panel-title{ font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.panel-sub{ font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+
+/* 三态切换 */
+.morph-tabs{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.morph-btn{
+  padding: 8px 14px; border-radius: 9px;
+  border: 1px solid var(--line-strong); background: var(--bg);
+  color: var(--ink); font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;
+  transition: all .2s;
+}
+.morph-btn.active{ background: var(--jilan); color: #FFFFFF; border-color: var(--jilan); }
+
+.morph-stage{
+  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 22px; align-items: center;
+  padding: 18px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line);
+}
+.morph-canvas{
+  width: 220px; height: 220px; border-radius: 12px;
+  background: #F6F4EC; border: 1px solid rgba(57,91,153,.24);
+  display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+}
+.morph-canvas svg, .morph-canvas img{ width: 174px; height: 174px; display: block; }
+.morph-note h4{ font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.morph-note p{ font-size: 13.5px; color: var(--muted); }
+.morph-specs{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.spec-pill{
+  font-family: var(--mono); font-size: 11px; padding: 4px 9px; border-radius: 6px;
+  background: var(--surface); border: 1px solid var(--line); color: var(--jilan);
+}
+
+/* 缩微实时压测滑块 */
+.scale-ctrl{
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 16px;
+}
+.scale-ctrl input[type="range"]{ flex: 1; accent-color: var(--jilan); cursor: pointer; }
+.scale-readout{
+  font-family: var(--mono); font-size: 12.5px; font-weight: 700;
+  padding: 4px 10px; border-radius: 6px; background: var(--mist); color: var(--jilan);
+  white-space: nowrap;
+}
+.scale-readout.warn{ background: var(--copper-soft); color: var(--copper); }
+.scale-preview-row{
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px;
+}
+.scale-box{
+  height: 176px; border-radius: 12px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px;
+  border: 1px solid var(--line);
+}
+.scale-box.light{ background: #F6F4EC; color: #1C2E4A; }
+.scale-box.blue{ background: #395B99; color: #FFFFFF; }
+.scale-box img{ transition: width .08s, height .08s; display: block; }
+.scale-box span{ font-family: var(--mono); font-size: 11px; opacity: .82; }
+
+/* 五色板 */
+.palette-row{
+  display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 14px; margin-bottom: 24px;
+}
+.swatch-card{
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  overflow: hidden; cursor: pointer; transition: transform .2s, border-color .2s;
+  text-align: left; font-family: inherit; color: var(--ink);
+}
+.swatch-card:hover{ transform: translateY(-3px); border-color: var(--jilan); }
+.swatch-color{ height: 74px; width: 100%; border-bottom: 1px solid var(--line); }
+.swatch-body{ padding: 12px 14px; }
+.swatch-hex{ font-family: var(--mono); font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; }
+.swatch-name{ font-size: 13.5px; font-weight: 700; margin-top: 3px; }
+.swatch-use{ font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+/* 6 件套 SVG 标本 */
+.kit-grid{
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px;
+}
+.kit-card{
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px;
+}
+.kit-vis{
+  height: 92px; border-radius: 9px; background: var(--bg); border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+}
+.kit-card h4{ font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.kit-card p{ font-size: 12.5px; color: var(--muted); }
+
+/* 底部 */
+.contact-strip{
+  background: #1C2E4A; color: #FFFFFF; border-radius: 16px; padding: 32px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+}
+.contact-strip p{ color: #C9D8F2; font-size: 14px; margin-top: 6px; }
+.site-footer{
+  padding: 28px 0 44px; display: flex; flex-wrap: wrap; justify-content: space-between;
+  gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted);
+}
+.site-footer a{ color: var(--jilan); text-decoration: none; }
+
+/* 灯箱 & Toast */
+.lb{
+  position: fixed; inset: 0; z-index: 2000; background: rgba(12, 18, 30, .92);
+  display: none; flex-direction: column; align-items: center; justify-content: center; padding: 28px;
+  backdrop-filter: blur(10px);
+}
+.lb.on{ display: flex; }
+.lb img{ max-width: 92vw; max-height: 78vh; border-radius: 10px; box-shadow: 0 24px 70px rgba(0,0,0,.6); }
+.lb-bar{
+  margin-top: 14px; display: flex; align-items: center; gap: 14px;
+  color: #FFFFFF; font-size: 13px; background: rgba(255,255,255,.1); padding: 8px 16px; border-radius: 999px;
+}
+.lb-btn{
+  position: fixed; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.08); color: #FFFFFF; font-size: 20px; cursor: pointer;
+}
+.lb-close{ top: 18px; right: 20px; }
+.lb-prev{ left: 18px; top: 50%; transform: translateY(-50%); }
+.lb-next{ right: 18px; top: 50%; transform: translateY(-50%); }
+
+.toast{
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: #1C2E4A; color: #FFFFFF; padding: 10px 18px; border-radius: 999px;
+  font-size: 13px; font-family: var(--mono); border: 1px solid rgba(255,255,255,.2);
+  box-shadow: 0 12px 30px rgba(0,0,0,.35); opacity: 0; pointer-events: none;
+  transition: all .25s var(--ease); z-index: 3000;
+}
+.toast.show{ opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media(max-width: 960px){
+  .hero-grid, .ds-top-grid, .vi-grid{ grid-template-columns: 1fr; }
+  .palette-row{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .kit-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .nav-links{ display: none; }
+}
+@media(max-width: 600px){
+  .morph-stage{ grid-template-columns: 1fr; text-align: center; }
+  .morph-canvas{ margin: 0 auto; }
+  .courtyard-grid{ grid-template-columns: 1fr; }
+  .courtyard-grid .cy-line, .courtyard-grid .cy-well{ display: none; }
+  .kit-grid{ grid-template-columns: 1fr; }
+  .hero-metrics{ grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="nav-inner">
+    <a class="brand-link" href="#top">
+      <img src="assets/wulu_seal_rev.png" alt="五路停留印章">
+      <span>
+        <span class="brand-title">五路停留 · 网络开发</span>
+        <span class="brand-sub">WULU STAY · ENGINEERING</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#workbench">交付样板间</a>
+      <a href="#vi-gallery">办公 VI 实景</a>
+      <a href="#design-system">线构成设计系统</a>
+      <a href="#contact">联系交付</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn-back" href="../index.html">← 返回课程作品集</a>
+      <button class="theme-btn" id="themeToggle" type="button">◑ 宣纸昼间</button>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- 1. Hero + 交互式「交付与版本签收台」 -->
+  <section class="hero" id="workbench">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-lockup">
+          <img id="heroLockup" src="assets/wulu_lockup_pos.png" alt="五路停留 网络开发 标准主标">
+        </div>
+        <div class="eyebrow">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.5 L3.2 8.5 L6.6 2 L8.3 6.8 L11.6 3.8 L12.8 9.2 L11.4 13.5 Z"/></svg>
+          <span>VERIFIED WEB ENGINEERING · KUNMING 25°N</span>
+        </div>
+        <h1>为下一次更新而写。</h1>
+        <p class="hero-lead">
+          专注于<strong>企业官网架构重构、B2B 业务门户与可追溯工程交付</strong>。
+          不堆营销噱头，用清晰源码、部署手册与电子印签契约，让每一套上线系统随时好接手。
+        </p>
+
+        <div class="cta-row">
+          <button class="btn btn-primary" type="button" onclick="document.getElementById('stampBtn').scrollIntoView({behavior:'smooth',block:'center'})">体验客户端盖章签收 ↓</button>
+          <a class="btn btn-outline" href="#design-system">查验《说文》小篆字骨</a>
+        </div>
+
+        <svg class="cloud-divider" viewBox="0 0 440 34" fill="none" stroke="currentColor" stroke-width="1.8">
+          <polyline points="0,30 96,30 96,17 182,17 182,5 288,5 288,19 354,19 354,30 440,30"/>
+        </svg>
+
+        <div class="hero-metrics">
+          <div class="metric-box"><div class="v">100%</div><div class="k">源码仓库与镜像同交</div></div>
+          <div class="metric-box"><div class="v">6.4:1</div><div class="k">霁蓝/宣纸 WCAG 对比度</div></div>
+          <div class="metric-box"><div class="v">Zero</div><div class="k">纯前端展示零后端依赖</div></div>
+        </div>
+      </div>
+
+      <!-- 右侧可交互交付样板间 -->
+      <div class="workbench" aria-label="客户端交付与版本签收台">
+        <div class="wb-head">
+          <div class="wb-head-title">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8EB2EE" stroke-width="1.6"><polygon points="8,1 15,8 8,15 1,8"/><polygon points="8,4.5 11.5,8 8,11.5 4.5,8"/></svg>
+            <span>交付与版本签收台 · LIVE SANDBOX</span>
+          </div>
+          <div class="wb-tabs" role="tablist">
+            <button class="wb-tab active" data-proj="0" type="button">企业官网重构 v2.4</button>
+            <button class="wb-tab" data-proj="1" type="button">供应链中台 v1.8</button>
+            <button class="wb-tab" data-proj="2" type="button">校企数字展厅 v3.1</button>
+          </div>
+        </div>
+
+        <div class="wb-body">
+          <div class="wb-meta-row">
+            <span class="wb-tag" id="wbRepoTag">git tag v2.4.0 · #7f3a91c</span>
+            <span id="wbClientInfo">客户方技术评估已就绪 · 4 项硬核交付物</span>
+          </div>
+
+          <!-- 2×2 古籍蓝丝栏 6x6px 天井网格 -->
+          <div class="courtyard-grid" id="wbGrid">
+            <div class="cy-line cy-l"></div>
+            <div class="cy-line cy-r"></div>
+            <div class="cy-line cy-t"></div>
+            <div class="cy-line cy-b"></div>
+            <div class="cy-well" title="6×6px 一颗印天井留白"></div>
+            <!-- Dynamically populated by JS -->
+          </div>
+
+          <div class="sign-bar" id="signBar">
+            <div class="sign-info">
+              <div class="sign-status">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--copper)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.5 L3.2 8.5 L6.6 2 L8.3 6.8 L11.6 3.8 L12.8 9.2 L11.4 13.5 Z"/></svg>
+                <span id="signTitle">待客户技术负责人盖章签收</span>
+              </div>
+              <div class="sign-log" id="signLog">SHA256 校验通过 · 点击右侧印签完成本地交接留痕</div>
+            </div>
+            <div class="sign-actions">
+              <div class="stamp-seal" title="五路停留电子契约印">
+                <img id="stampImg" src="assets/wulu_seal_pos.png" alt="五路印戳">
+              </div>
+              <button class="btn-stamp" id="stampBtn" type="button">核验通过 · 盖章签收</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 办公 VI 实景展廊 -->
+  <section id="vi-gallery">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">VI APPLICATIONS · REAL WORLD PROOF</div>
+        <h2 class="sec-title">办公系统 VI 应用与印刷落地方案</h2>
+      </div>
+      <p class="sec-desc">严格依据校企商业评估标准控制 1C 专色与特种纸成本，点击任意展板可放大查验印刷/屏幕工艺细节。</p>
+    </div>
+
+    <div class="vi-grid">
+      <article class="vi-card wide" data-src="../img/w4_wulu_mockup.png" data-title="01｜300g 特种棉纸双面名片实景（局部压凹 + 7% 彝族双菱暗纹 + 正反两面双态方印）">
+        <div class="vi-thumb"><img src="../img/w4_wulu_mockup.png" alt="300g 厚棉纸双面名片实景" loading="lazy"></div>
+        <div class="vi-cap">
+          <div>
+            <h3>300g 厚棉纸双面商务名片实景渲染</h3>
+            <p>GPT-6.2 Astra Max 基于 Master ① 终稿生成｜正面宣纸浓暖白压凹主标，背面满版霁蓝双菱压纹反白印</p>
+          </div>
+          <span>点击放大 ⤢</span>
+        </div>
+      </article>
+
+      <article class="vi-card" data-src="../img/w4_wulu_card.png" data-title="02｜90×54mm 双面商务名片工程规范与印刷工艺单">
+        <div class="vi-thumb"><img src="../img/w4_wulu_card.png" alt="商务名片工程规范" loading="lazy"></div>
+        <div class="vi-cap">
+          <div><h3>商务名片工程规范（90×54mm）</h3><p>蓝丝栏分栏排版 + 1C 专色控本说明</p></div>
+          <span>点击放大 ⤢</span>
+        </div>
+      </article>
+
+      <article class="vi-card" data-src="../img/w4_wulu_poster.png" data-title="03｜A2 竖版品牌双海报（深锚蓝视觉锤压场 × 宣纸暖白人文留白）">
+        <div class="vi-thumb"><img src="../img/w4_wulu_poster.png" alt="A2 品牌双海报" loading="lazy"></div>
+        <div class="vi-cap">
+          <div><h3>A2 竖版品牌双海报</h3><p>「五」字小篆巨幅底纹 × 彩云数据流折线</p></div>
+          <span>点击放大 ⤢</span>
+        </div>
+      </article>
+
+      <article class="vi-card" data-src="../img/w4_wulu_banner.png" data-title="04｜1920×480 写字楼会议室与明厅迎宾大屏横幅">
+        <div class="vi-thumb"><img src="../img/w4_wulu_banner.png" alt="办公大屏横幅" loading="lazy"></div>
+        <div class="vi-cap">
+          <div><h3>会议室与明厅大屏横幅</h3><p>单帧拒绝轮播隐藏 · 全信息一秒直达</p></div>
+          <span>点击放大 ⤢</span>
+        </div>
+      </article>
+
+      <article class="vi-card" data-src="../img/w4_wulu_evolution.png" data-title="05｜四阶段迭代演进复盘（方案 A → B → C 极高 → Master ① GPT Max）">
+        <div class="vi-thumb"><img src="../img/w4_wulu_evolution.png" alt="四阶段迭代复盘" loading="lazy"></div>
+        <div class="vi-cap">
+          <div><h3>四阶段迭代演进复盘</h3><p>A 金石初探 → B 刀刻火苗 → C 说文小篆 → Master ①</p></div>
+          <span>点击放大 ⤢</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. 《线构成》设计系统数字手册 -->
+  <section id="design-system">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">COURSE DESIGN SYSTEM · 线构成研究</div>
+        <h2 class="sec-title">《线构成》小篆字骨、缩微压测与 6 件套零件库</h2>
+      </div>
+      <p class="sec-desc">从课程《字体构成》出发：先验《说文》小篆字骨，再定「一颗印」38/62 分地，最后做 12mm / 28px 缩微防糊。</p>
+    </div>
+
+    <div class="ds-top-grid">
+      <!-- 左侧：三态演进切换 -->
+      <div class="panel">
+        <h3 class="panel-title">一、三态字骨演进拆解</h3>
+        <p class="panel-sub">切换查看从传统《说文解字》篆书笔意到最终 Master ① 现代方印的几何收敛路径。</p>
+
+        <div class="morph-tabs">
+          <button class="morph-btn active" data-morph="0" type="button">01《说文》小篆字骨</button>
+          <button class="morph-btn" data-morph="1" type="button">02 38/62 一颗印模数</button>
+          <button class="morph-btn" data-morph="2" type="button">03 Master ① 终稿印面</button>
+        </div>
+
+        <div class="morph-stage">
+          <div class="morph-canvas" id="morphCanvas"></div>
+          <div class="morph-note" id="morphNote"></div>
+        </div>
+      </div>
+
+      <!-- 右侧：16-128px 缩微实时压测滑块 -->
+      <div class="panel">
+        <h3 class="panel-title">二、缩微可读性实时压测（16px – 128px）</h3>
+        <p class="panel-sub">拖动滑块实测 44px（名片 12mm 极限）至 28px（网页角标）下的小篆线构与微火苗辨识力。</p>
+
+        <div class="scale-ctrl">
+          <input id="scaleSlider" type="range" min="16" max="128" value="76" aria-label="印章缩放尺寸">
+          <span class="scale-readout" id="scaleReadout">76 px · 标准导航 / 名片安全</span>
+        </div>
+
+        <div class="scale-preview-row">
+          <div class="scale-box light">
+            <img id="scaleSealPos" src="assets/wulu_seal_pos.png" alt="正色方印缩微测试" style="width:76px;height:76px;">
+            <span>宣纸白底正色印</span>
+          </div>
+          <div class="scale-box blue">
+            <img id="scaleSealRev" src="assets/wulu_seal_rev.png" alt="反白方印缩微测试" style="width:76px;height:76px;">
+            <span>温润霁蓝反白印</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ 号温润霁蓝五色板 -->
+    <div class="palette-row" aria-label="温润霁蓝五色规范">
+      <button class="swatch-card" data-copy="#395B99" type="button">
+        <div class="swatch-color" style="background:#395B99;"></div>
+        <div class="swatch-body">
+          <div class="swatch-hex"><span>#395B99</span><span>复制</span></div>
+          <div class="swatch-name">主蓝 · 温润霁蓝</div>
+          <div class="swatch-use">方印 / 导航 / 对比 6.4:1</div>
+        </div>
+      </button>
+      <button class="swatch-card" data-copy="#1C2E4A" type="button">
+        <div class="swatch-color" style="background:#1C2E4A;"></div>
+        <div class="swatch-body">
+          <div class="swatch-hex"><span>#1C2E4A</span><span>复制</span></div>
+          <div class="swatch-name">深锚蓝</div>
+          <div class="swatch-use">标准字 / 正文 / 对比 12.6:1</div>
+        </div>
+      </button>
+      <button class="swatch-card" data-copy="#F6F4EC" type="button">
+        <div class="swatch-color" style="background:#F6F4EC;"></div>
+        <div class="swatch-body">
+          <div class="swatch-hex"><span>#F6F4EC</span><span>复制</span></div>
+          <div class="swatch-name">宣纸浓暖白</div>
+          <div class="swatch-use">主画布 / 名片棉纸基色</div>
+        </div>
+      </button>
+      <button class="swatch-card" data-copy="#E3E9F3" type="button">
+        <div class="swatch-color" style="background:#E3E9F3;"></div>
+        <div class="swatch-body">
+          <div class="swatch-hex"><span>#E3E9F3</span><span>复制</span></div>
+          <div class="swatch-name">浅雾蓝</div>
+          <div class="swatch-use">次级徽标 / 状态标签底纹</div>
+        </div>
+      </button>
+      <button class="swatch-card" data-copy="#C85A32" type="button">
+        <div class="swatch-color" style="background:#C85A32;"></div>
+        <div class="swatch-body">
+          <div class="swatch-hex"><span>#C85A32</span><span>复制</span></div>
+          <div class="swatch-name">暖铜点睛</div>
+          <div class="swatch-use">微火苗 / 盖章点亮 ≤2%</div>
+        </div>
+      </button>
+    </div>
+
+    <!-- 6 大核心视觉元件 SVG 标本 -->
+    <div class="kit-grid">
+      <div class="kit-card">
+        <div class="kit-vis">
+          <svg width="160" height="68" viewBox="0 0 160 68" fill="none">
+            <line x1="12" y1="34" x2="73" y2="34" stroke="var(--jilan)" stroke-width="1.8"/>
+            <line x1="87" y1="34" x2="148" y2="34" stroke="var(--jilan)" stroke-width="1.8"/>
+            <line x1="80" y1="6" x2="80" y2="27" stroke="var(--jilan)" stroke-width="1.8"/>
+            <line x1="80" y1="41" x2="80" y2="62" stroke="var(--jilan)" stroke-width="1.8"/>
+            <rect x="77" y="31" width="6" height="6" stroke="var(--copper)" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <h4>01｜古籍蓝丝栏 × 6px 天井断线</h4>
+        <p>线条在交叉前各退 3px，围出「一颗印」方形透亮天井，秩序与呼吸兼得。</p>
+      </div>
+
+      <div class="kit-card">
+        <div class="kit-vis">
+          <svg width="160" height="68" viewBox="0 0 160 68" fill="none">
+            <polygon points="48,12 70,34 48,56 26,34" stroke="var(--jilan)" stroke-width="2"/>
+            <polygon points="48,22 60,34 48,46 36,34" stroke="var(--jilan)" stroke-width="1.6"/>
+            <rect x="86" y="10" width="54" height="48" rx="6" fill="#395B99"/>
+            <g stroke="#ffffff" stroke-opacity=".28" stroke-width="1">
+              <polygon points="101,18 109,26 101,34 93,26"/><polygon points="124,18 132,26 124,34 116,26"/>
+              <polygon points="101,36 109,44 101,52 93,44"/><polygon points="124,36 132,44 124,52 116,44"/>
+            </g>
+          </svg>
+        </div>
+        <h4>02｜彝族双菱节点 × 7% 页眉暗纹</h4>
+        <p>延续第一作彝族漆器双菱基因，化作清单坐标点与导航栏防伪织理。</p>
+      </div>
+
+      <div class="kit-card">
+        <div class="kit-vis">
+          <svg width="176" height="68" viewBox="0 0 176 68" fill="none">
+            <polyline points="8,50 42,50 42,34 72,34 72,18 106,18 106,36 136,36 136,50 168,50" stroke="var(--jilan)" stroke-width="2"/>
+          </svg>
+        </div>
+        <h4>03｜极简几何彩云 / 数据流折线</h4>
+        <p>汉代云气砖阶简化，「传统云气 × 彩云之南 × 云端部署架构」一语三关。</p>
+      </div>
+
+      <div class="kit-card">
+        <div class="kit-vis">
+          <svg width="64" height="64" viewBox="0 0 16 16" fill="none" stroke="var(--copper)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.2 13.4 L3.4 8.2 L6.8 1.8 L8.4 6.5 L11.5 3.6 L12.8 9.0 L11.2 13.4 Z"/>
+          </svg>
+        </div>
+        <h4>04｜16px 暖铜微火苗</h4>
+        <p>去木杆保留双峰 V 缺口，严格 ≤2% 面积专用于「已签收 / 薪火交接」点亮。</p>
+      </div>
+
+      <div class="kit-card">
+        <div class="kit-vis" style="background:#395B99;">
+          <img src="assets/wulu_lockup_rev.png" alt="反白完整锁标" style="height:54px;width:auto;">
+        </div>
+        <h4>05｜反白锁标双态体系</h4>
+        <p>深蓝压场页眉、名片背面与深锚海报错落呼应，明暗反白不丢失切角特征。</p>
+      </div>
+
+      <div class="kit-card">
+        <div class="kit-vis">
+          <div style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--jilan);padding:8px 14px;border:1px solid var(--line-strong);border-radius:6px;">V2.4 · KUNMING 25°N · VERIFIED</div>
+        </div>
+        <h4>06｜工程坐标题跋签章</h4>
+        <p>以真实 Git 版本标签、昆明地理纬度与对比度校验取代空洞口号。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 无阻力联系区 & 页脚 -->
+  <section id="contact" style="padding-top:16px;">
+    <div class="contact-strip">
+      <div>
+        <div style="font-family:var(--mono);font-size:11.5px;color:#8EB2EE;letter-spacing:.14em;">READY TO HAND OVER · 无阻力对接</div>
+        <h2 style="font-size:24px;margin-top:4px;">需要可随时接手的网站或企业 Web 系统？</h2>
+        <p>支持直接复制研发对接邮箱或返回课程全案作品集查验全套源文件与 PPT。</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <button class="btn btn-primary" type="button" data-copy="contact@wulu.dev" style="background:#C85A32;">复制邮箱 contact@wulu.dev</button>
+        <a class="btn btn-outline" href="../index.html" style="background:rgba(255,255,255,.08);color:#FFFFFF;border-color:rgba(255,255,255,.28);">返回课程作品集 (3/4)</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>五路停留 · 网络开发（WULU STAY）｜温博文 24130745009 · 昆明学院《字体设计课程》第四次作业（三）</span>
+    <span>KUNMING · 25°02'N · <a href="../index.html">课程归档主站 ↗</a></span>
+  </footer>
+
+</main>
+
+<!-- 图片灯箱 -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="关闭">&times;</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="上一张">&#8249;</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="下一张">&#8250;</button>
+  <div class="lb-bar" id="lbBar"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 1. 宣纸昼间 / 深锚夜间切肤 */
+  var themeBtn = document.getElementById('themeToggle');
+  var heroLockup = document.getElementById('heroLockup');
+  var stampImg = document.getElementById('stampImg');
+  themeBtn.addEventListener('click', function(){
+    var html = document.documentElement;
+    var isNight = html.getAttribute('data-theme') === 'night';
+    html.setAttribute('data-theme', isNight ? 'day' : 'night');
+    themeBtn.textContent = isNight ? '◑ 宣纸昼间' : '◐ 霁蓝夜间';
+    heroLockup.src = isNight ? 'assets/wulu_lockup_pos.png' : 'assets/wulu_lockup_rev.png';
+    stampImg.src = isNight ? 'assets/wulu_seal_pos.png' : 'assets/wulu_seal_rev.png';
+    showToast(isNight ? '已切换：③ 宣纸浓暖白昼间模式' : '已切换：#141D2E 深锚夜间反白模式');
+  });
+
+  /* 2. 交付签收台多项目切换 + 动态盖章 */
+  var projects = [
+    {
+      repo: 'git tag v2.4.0 · #7f3a91c',
+      client: '面向 30–45 岁企业主官网重构 · 4 项可核验交付',
+      items: [
+        ['01 / 源码镜像已归档', '完整静态资源与 Git 历史校验通过'],
+        ['02 / 部署与回滚说明', '双站（Pages + Surge）一键发布手册'],
+        ['03 / OpenAPI 接口契约', '标准接口字段规范 · 零后端 Mock 就绪'],
+        ['04 / 99.98% 性能实测', 'WCAG 对比度（6.4:1 / 12.6:1）全线达标']
+      ]
+    },
+    {
+      repo: 'git tag v1.8.2 · #b4c0e12',
+      client: '云南高原农品供应链门户 · 多角色权限与审计台',
+      items: [
+        ['01 / 前后端契约冻结', 'TypeScript 模型与权限矩阵一一对应'],
+        ['02 / 单帧信息仪表盘', '关键订单异常 1 秒直读不藏二级弹窗'],
+        ['03 / 离线打印表单模板', '适配热敏面单与 300g 棉纸回执单'],
+        ['04 / 7×24h 灰度回滚预案', '版本快照秒级回退与变更留痕']
+      ]
+    },
+    {
+      repo: 'git tag v3.1.0 · #d82a4f0',
+      client: '校企生物医药产品数字展厅 · 零服务器纯静态展示',
+      items: [
+        ['01 / 单文件零外部依赖', '脱离外网仍可离线流畅演示'],
+        ['02 / 响应式手机/大屏适配', '写字楼会议室大屏与手机横竖兼容'],
+        ['03 / VI 与数字手册同源', '品牌印章、五色色板与元件库直接内置'],
+        ['04 / 一键可查验压缩包', '交付含源码、设计规范与演示 PPT']
+      ]
+    }
+  ];
+  var signedState = [false, false, false];
+  var curProj = 0;
+  var wbGrid = document.getElementById('wbGrid');
+  var wbRepoTag = document.getElementById('wbRepoTag');
+  var wbClientInfo = document.getElementById('wbClientInfo');
+  var signBar = document.getElementById('signBar');
+  var signTitle = document.getElementById('signTitle');
+  var signLog = document.getElementById('signLog');
+  var stampBtn = document.getElementById('stampBtn');
+
+  function renderProject(){
+    var p = projects[curProj];
+    wbRepoTag.textContent = p.repo;
+    wbClientInfo.textContent = p.client;
+    // Remove old cells keep courtyard divider divs
+    Array.prototype.slice.call(wbGrid.querySelectorAll('.cy-cell')).forEach(function(n){ n.remove(); });
+    p.items.forEach(function(it){
+      var cell = document.createElement('div');
+      cell.className = 'cy-cell';
+      cell.innerHTML =
+        '<div class="cy-title">' +
+        '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="var(--jilan)" stroke-width="1.7"><polygon points="8,1 15,8 8,15 1,8"/><polygon points="8,4.5 11.5,8 8,11.5 4.5,8"/></svg>' +
+        '<span>' + it[0] + '</span></div>' +
+        '<div class="cy-sub">' + it[1] + '</div>';
+      wbGrid.appendChild(cell);
+    });
+    var isSigned = !!signedState[curProj];
+    signBar.classList.toggle('signed', isSigned);
+    if (isSigned) {
+      signTitle.textContent = '已盖「五路」电子契约印 · 交付完成';
+      signLog.textContent = signedState[curProj];
+      stampBtn.textContent = '撤销本条签收';
+    } else {
+      signTitle.textContent = '待客户技术负责人盖章签收';
+      signLog.textContent = 'SHA256 校验通过 · 点击右侧印签完成本地交接留痕';
+      stampBtn.textContent = '核验通过 · 盖章签收';
+    }
+  }
+
+  document.querySelectorAll('.wb-tab').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.wb-tab').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      curProj = Number(btn.getAttribute('data-proj')) || 0;
+      renderProject();
+    });
+  });
+
+  stampBtn.addEventListener('click', function(){
+    if (signedState[curProj]) {
+      signedState[curProj] = false;
+      renderProject();
+      showToast('已重置该版本签收状态');
+    } else {
+      var now = new Date();
+      var stamp = now.toTimeString().slice(0,8);
+      signedState[curProj] = 'VERIFIED @ ' + stamp + ' · ' + projects[curProj].repo + ' · KUNMING 25°N';
+      renderProject();
+      showToast('已盖章签收：' + projects[curProj].repo);
+    }
+  });
+  renderProject();
+
+  /* 3. 三态字骨演进切换器 */
+  var morphData = [
+    {
+      title: '01｜《说文解字》小篆字骨还原',
+      desc: '「五」采用天地两横与上下对称柔和交弧，「路」坚守左「足」较高、右「各」较低的经典偏旁构型，消除任意斜笔或臆造错字。',
+      pills: ['说文小篆原骨', '左足高右各低', '交弧对称'],
+      svg: '<svg viewBox="0 0 180 180" fill="none" stroke="#395B99" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">' +
+           '<line x1="42" y1="28" x2="138" y2="28"/><line x1="38" y1="68" x2="142" y2="68"/>' +
+           '<path d="M56,28 Q90,48 124,68"/><path d="M124,28 Q90,48 56,68"/>' +
+           '<rect x="44" y="88" width="26" height="22" rx="4"/><line x1="57" y1="110" x2="57" y2="150"/><line x1="42" y1="126" x2="72" y2="126"/><path d="M40,152 L74,142"/>' +
+           '<path d="M104,90 L92,108 M104,98 L128,98 L108,118 M98,108 Q118,120 138,128 M132,108 Q112,122 92,130"/><rect x="100" y="132" width="28" height="22" rx="4"/></svg>'
+    },
+    {
+      title: '02｜38% / 62% 「一颗印」切角制图模数',
+      desc: '外框取云南传统「一颗印」民居 45° 建筑微切角正方形；内部按上 38%（「五」交午横展）、下 62%（「路」双柱鼎立）黄金切分，兼顾稳重与通透。',
+      pills: ['45° 微切角外框', '38% / 62% 分地', '右下预留微火苗孔'],
+      svg: '<svg viewBox="0 0 180 180" fill="none">' +
+           '<polygon points="22,12 158,12 168,22 168,158 158,168 22,168 12,158 12,22" fill="#395B99" fill-opacity="0.12" stroke="#395B99" stroke-width="2.5"/>' +
+           '<line x1="12" y1="71" x2="168" y2="71" stroke="#C85A32" stroke-width="1.8" stroke-dasharray="5 4"/>' +
+           '<line x1="86" y1="71" x2="86" y2="168" stroke="#395B99" stroke-width="1.4" stroke-dasharray="4 4"/>' +
+           '<text x="18" y="64" fill="#C85A32" font-family="Consolas" font-size="12" font-weight="bold">38%</text>' +
+           '<text x="18" y="92" fill="#395B99" font-family="Consolas" font-size="12" font-weight="bold">62%</text>' +
+           '<circle cx="144" cy="144" r="10" stroke="#C85A32" stroke-width="1.6" stroke-dasharray="3 2"/>' +
+           '<rect x="34" y="24" width="112" height="38" rx="4" stroke="#395B99" stroke-width="1.5"/>' +
+           '<rect x="34" y="82" width="46" height="72" rx="4" stroke="#395B99" stroke-width="1.5"/>' +
+           '<rect x="92" y="82" width="54" height="72" rx="4" stroke="#395B99" stroke-width="1.5"/></svg>'
+    },
+    {
+      title: '03｜Master ① 定稿印面（温润霁蓝 × ≤2% 暖铜微火苗）',
+      desc: '融合 B 案建筑刀刻切角与 C 案正宗篆法，右下嵌入 16px 暖铜微火苗，在 12mm / 28px 缩微下仍保持黑白高辨识度。',
+      pills: ['Master ① 终稿', '③ 号霁蓝 #395B99', '12mm 压测通过'],
+      img: 'assets/wulu_seal_pos.png'
+    }
+  ];
+  var morphCanvas = document.getElementById('morphCanvas');
+  var morphNote = document.getElementById('morphNote');
+  function renderMorph(idx){
+    var m = morphData[idx];
+    morphCanvas.innerHTML = m.img ? '<img src="' + m.img + '" alt="' + m.title + '">' : m.svg;
+    morphNote.innerHTML = '<h4>' + m.title + '</h4><p>' + m.desc + '</p><div class="morph-specs">' +
+      m.pills.map(function(p){ return '<span class="spec-pill">' + p + '</span>'; }).join('') + '</div>';
+  }
+  document.querySelectorAll('.morph-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.morph-btn').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      renderMorph(Number(b.getAttribute('data-morph')) || 0);
+    });
+  });
+  renderMorph(0);
+
+  /* 4. 缩微实时压测滑块 */
+  var slider = document.getElementById('scaleSlider');
+  var readout = document.getElementById('scaleReadout');
+  var sPos = document.getElementById('scaleSealPos');
+  var sRev = document.getElementById('scaleSealRev');
+  slider.addEventListener('input', function(){
+    var v = Number(slider.value);
+    sPos.style.width = v + 'px'; sPos.style.height = v + 'px';
+    sRev.style.width = v + 'px'; sRev.style.height = v + 'px';
+    var mm = (v * 0.264).toFixed(1);
+    var warn = v <= 46;
+    readout.classList.toggle('warn', warn);
+    readout.textContent = v + ' px (约 ' + mm + 'mm) · ' + (v <= 30 ? '网页角标极限态' : (warn ? '名片 12mm 极限压测' : '标准清晰态'));
+  });
+
+  /* 5. 一键复制 HEX / 邮箱 */
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var txt = el.getAttribute('data-copy');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(function(){});
+      }
+      showToast('已复制到剪贴板：' + txt);
+    });
+  });
+
+  /* 6. 办公 VI 灯箱 */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbBar = document.getElementById('lbBar');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.vi-card'));
+  var lbIdx = 0;
+  function openLb(i){
+    lbIdx = (i + cards.length) % cards.length;
+    var c = cards[lbIdx];
+    lbImg.src = c.getAttribute('data-src');
+    lbImg.alt = c.getAttribute('data-title');
+    lbBar.textContent = (lbIdx + 1) + ' / ' + cards.length + ' — ' + c.getAttribute('data-title');
+    lb.classList.add('on');
+  }
+  cards.forEach(function(c, i){ c.addEventListener('click', function(){ openLb(i); }); });
+  document.getElementById('lbClose').addEventListener('click', function(){ lb.classList.remove('on'); });
+  document.getElementById('lbPrev').addEventListener('click', function(){ openLb(lbIdx - 1); });
+  document.getElementById('lbNext').addEventListener('click', function(){ openLb(lbIdx + 1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) lb.classList.remove('on'); });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') lb.classList.remove('on');
+    if (e.key === 'ArrowLeft') openLb(lbIdx - 1);
+    if (e.key === 'ArrowRight') openLb(lbIdx + 1);
+  });
+})();
+</script>
+</body>
+</html>
