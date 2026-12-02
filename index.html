@@ -331,6 +331,7 @@ figure:hover .fig-zoom{color:var(--accent-hi);}
 .group-panel.skin-wa figure{border:10px solid #101010;box-shadow:inset 0 0 0 3px #7d1f16,0 6px 24px rgba(0,0,0,.36);}
 .group-panel.skin-zang figure{border:9px solid #7a1a12;box-shadow:inset 0 0 0 3px #d9a02a,0 6px 24px rgba(0,0,0,.36);}
 .group-panel.skin-wulu figure{border:8px solid #1C2E4A;box-shadow:inset 0 0 0 2px rgba(57,91,153,.55),0 6px 24px rgba(0,0,0,.36);}
+.group-panel.skin-zhilan figure{border:8px solid #1E382B;box-shadow:inset 0 0 0 2px rgba(196,154,74,.48),0 6px 24px rgba(0,0,0,.36);}
 
 /* 第三次作业：16:9 深炭灰 PNG 展板 */
 .work-w3 .art{
@@ -356,6 +357,10 @@ figure:hover .fig-zoom{color:var(--accent-hi);}
 .work-w4 .art.w4-dark{
   background:#141422;
   padding:0;
+}
+.work-w4 .art.w4-cream{
+  background:#F4EFE6;
+  padding:12px;
 }
 .work-w4 .w4-note-strip{
   margin-top:16px;
@@ -413,8 +418,11 @@ figure:hover .fig-zoom{color:var(--accent-hi);}
 #w4-sub3:checked ~ .w4-subtabs label[for="w4-sub3"] .w4-subtab-pill{color:#9CC0FF;background:rgba(127,165,230,.2);}
 
 #w4-sub4:checked ~ .w4-subtabs label[for="w4-sub4"]{
-  background:rgba(255,255,255,.07);border-color:var(--line-hi);
+  background:rgba(30,90,64,.26);border-color:rgba(196,154,74,.65);
+  box-shadow:0 8px 26px rgba(30,90,64,.24);
 }
+#w4-sub4:checked ~ .w4-subtabs label[for="w4-sub4"] .w4-subtab-idx,
+#w4-sub4:checked ~ .w4-subtabs label[for="w4-sub4"] .w4-subtab-pill{color:#E6C27A;background:rgba(196,154,74,.2);}
 .w4-subtab-active-fix,
 #w4-sub1:checked ~ .w4-subtabs label[for="w4-sub1"] .w4-subtab-name,
 #w4-sub2:checked ~ .w4-subtabs label[for="w4-sub2"] .w4-subtab-name,
@@ -551,7 +559,12 @@ footer{
 #w4s3-g0:checked ~ .layout .side label[for="w4s3-g0"],
 #w4s3-g1:checked ~ .layout .side label[for="w4s3-g1"],
 #w4s3-g2:checked ~ .layout .side label[for="w4s3-g2"],
-#w4s3-g3:checked ~ .layout .side label[for="w4s3-g3"]{
+#w4s3-g3:checked ~ .layout .side label[for="w4s3-g3"],
+#w4s4-all:checked ~ .layout .side label[for="w4s4-all"],
+#w4s4-g0:checked ~ .layout .side label[for="w4s4-g0"],
+#w4s4-g1:checked ~ .layout .side label[for="w4s4-g1"],
+#w4s4-g2:checked ~ .layout .side label[for="w4s4-g2"],
+#w4s4-g3:checked ~ .layout .side label[for="w4s4-g3"]{
   --side-accent:var(--accent);
   background:var(--accent-bg);
   box-shadow:inset 0 0 0 1px var(--accent-glow),0 0 20px rgba(232,93,4,.08);
@@ -581,7 +594,12 @@ footer{
 #w4s3-g0:checked ~ .layout .side label[for="w4s3-g0"] .side-idx,
 #w4s3-g1:checked ~ .layout .side label[for="w4s3-g1"] .side-idx,
 #w4s3-g2:checked ~ .layout .side label[for="w4s3-g2"] .side-idx,
-#w4s3-g3:checked ~ .layout .side label[for="w4s3-g3"] .side-idx{color:var(--accent-2);}
+#w4s3-g3:checked ~ .layout .side label[for="w4s3-g3"] .side-idx,
+#w4s4-all:checked ~ .layout .side label[for="w4s4-all"] .side-idx,
+#w4s4-g0:checked ~ .layout .side label[for="w4s4-g0"] .side-idx,
+#w4s4-g1:checked ~ .layout .side label[for="w4s4-g1"] .side-idx,
+#w4s4-g2:checked ~ .layout .side label[for="w4s4-g2"] .side-idx,
+#w4s4-g3:checked ~ .layout .side label[for="w4s4-g3"] .side-idx{color:var(--accent-2);}
 
 #w1-g0:checked ~ .layout .side label[for="w1-g0"] .side-cnt,
 #w1-g1:checked ~ .layout .side label[for="w1-g1"] .side-cnt,
@@ -608,7 +626,12 @@ footer{
 #w4s3-g0:checked ~ .layout .side label[for="w4s3-g0"] .side-cnt,
 #w4s3-g1:checked ~ .layout .side label[for="w4s3-g1"] .side-cnt,
 #w4s3-g2:checked ~ .layout .side label[for="w4s3-g2"] .side-cnt,
-#w4s3-g3:checked ~ .layout .side label[for="w4s3-g3"] .side-cnt{color:var(--accent-hi);}
+#w4s3-g3:checked ~ .layout .side label[for="w4s3-g3"] .side-cnt,
+#w4s4-all:checked ~ .layout .side label[for="w4s4-all"] .side-cnt,
+#w4s4-g0:checked ~ .layout .side label[for="w4s4-g0"] .side-cnt,
+#w4s4-g1:checked ~ .layout .side label[for="w4s4-g1"] .side-cnt,
+#w4s4-g2:checked ~ .layout .side label[for="w4s4-g2"] .side-cnt,
+#w4s4-g3:checked ~ .layout .side label[for="w4s4-g3"] .side-cnt{color:var(--accent-hi);}
 
 #w1-g0:checked ~ .layout .side label[for="w1-g0"] .side-name,
 #w1-g1:checked ~ .layout .side label[for="w1-g1"] .side-name,
@@ -635,7 +658,12 @@ footer{
 #w4s3-g0:checked ~ .layout .side label[for="w4s3-g0"] .side-name,
 #w4s3-g1:checked ~ .layout .side label[for="w4s3-g1"] .side-name,
 #w4s3-g2:checked ~ .layout .side label[for="w4s3-g2"] .side-name,
-#w4s3-g3:checked ~ .layout .side label[for="w4s3-g3"] .side-name{color:#fff;font-weight:600;}
+#w4s3-g3:checked ~ .layout .side label[for="w4s3-g3"] .side-name,
+#w4s4-all:checked ~ .layout .side label[for="w4s4-all"] .side-name,
+#w4s4-g0:checked ~ .layout .side label[for="w4s4-g0"] .side-name,
+#w4s4-g1:checked ~ .layout .side label[for="w4s4-g1"] .side-name,
+#w4s4-g2:checked ~ .layout .side label[for="w4s4-g2"] .side-name,
+#w4s4-g3:checked ~ .layout .side label[for="w4s4-g3"] .side-name{color:#fff;font-weight:600;}
 
 #w1-g0:checked ~ .layout .stage #w1-p0,
 #w1-g1:checked ~ .layout .stage #w1-p1,
@@ -665,10 +693,21 @@ footer{
 #w4s3-g0:checked ~ .layout .stage #w4s3-p0,
 #w4s3-g1:checked ~ .layout .stage #w4s3-p1,
 #w4s3-g2:checked ~ .layout .stage #w4s3-p2,
-#w4s3-g3:checked ~ .layout .stage #w4s3-p3{display:block;}
+#w4s3-g3:checked ~ .layout .stage #w4s3-p3,
+#w4s4-all:checked ~ .layout .stage #w4s4-p0,
+#w4s4-all:checked ~ .layout .stage #w4s4-p1,
+#w4s4-all:checked ~ .layout .stage #w4s4-p2,
+#w4s4-all:checked ~ .layout .stage #w4s4-p3,
+#w4s4-g0:checked ~ .layout .stage #w4s4-p0,
+#w4s4-g1:checked ~ .layout .stage #w4s4-p1,
+#w4s4-g2:checked ~ .layout .stage #w4s4-p2,
+#w4s4-g3:checked ~ .layout .stage #w4s4-p3{display:block;}
 #w4s2-all:checked ~ .layout .stage #w4s2-p2,
 #w4s3-all:checked ~ .layout .stage #w4s3-p1,
-#w4s3-all:checked ~ .layout .stage #w4s3-p2{margin-top:38px;}
+#w4s3-all:checked ~ .layout .stage #w4s3-p2,
+#w4s4-all:checked ~ .layout .stage #w4s4-p1,
+#w4s4-all:checked ~ .layout .stage #w4s4-p2,
+#w4s4-all:checked ~ .layout .stage #w4s4-p3{margin-top:38px;}
 
 /* ═══════════════════════════════════════════════
    画廊灯箱（支持左右切换、键盘、手势、放大细节）
@@ -799,10 +838,10 @@ footer{
   <header>
     <div class="header-top">
       <div class="eyebrow">视觉传达设计 · 字体设计课程</div>
-      <div class="course-pill"><span class="dot"></span><span>4 阶段归档 · 作业四（3/4）已上线 · 79 件展示</span></div>
+      <div class="course-pill"><span class="dot"></span><span>4 阶段归档 · 作业四（4/4）已完结 · 99 件展示</span></div>
     </div>
     <h1>字体设计</h1>
-    <p class="subtitle">线构成研究 · 云南少数民族字母 · 衬线与无衬线 · 民族字标 / 半甜 / 五路停留（3/4）</p>
+    <p class="subtitle">线构成研究 · 云南少数民族字母 · 衬线与无衬线 · 民族字标 / 半甜 / 五路停留 / 雲际咖啡与芷兰矩阵（4/4）</p>
     <dl class="meta">
       <div><dt>学号</dt><dd>24130745009</dd></div>
       <div><dt>姓名</dt><dd>温博文</dd></div>
@@ -819,7 +858,7 @@ footer{
     <label for="work-r1"><span class="tab-num">01</span><span>第一次作业</span><span class="tab-cnt">30</span></label>
     <label for="work-r2"><span class="tab-num">02</span><span>第二次作业</span><span class="tab-cnt">7</span></label>
     <label for="work-r3"><span class="tab-num">03</span><span>第三次作业</span><span class="tab-cnt">6</span></label>
-    <label for="work-r4"><span class="tab-num">04</span><span>第四次作业</span><span class="tab-cnt">3/4</span></label>
+    <label for="work-r4"><span class="tab-num">04</span><span>第四次作业</span><span class="tab-cnt">4/4</span></label>
   </nav>
 
   <div class="works">
@@ -1033,7 +1072,7 @@ footer{
   <section class="work work-w4" id="work-w4">
     <div class="stage-head">
       <h2>第四次作业｜四大专题标志与品牌 VI 实训</h2>
-      <span class="stage-tag">作业四 3/4 · 分设 1～4 次小作业独立大栏，网页直接展览全套展板与互动官网</span>
+      <span class="stage-tag">作业四 4/4（全部完结）· 分设 1～4 次小作业独立大栏，网页直接展览全套展板、14 品牌矩阵与互动官网</span>
     </div>
 
     <input class="sub-radio" type="radio" name="w4-sub" id="w4-sub1" checked>
@@ -1058,9 +1097,9 @@ footer{
         <div class="w4-subtab-desc">调研画像 × 小元素实验 × VI 实景</div>
       </label>
       <label class="w4-subtab" for="w4-sub4">
-        <div class="w4-subtab-top"><span class="w4-subtab-idx">SUB 04</span><span class="w4-subtab-pill">周四上线 · 筹备中</span></div>
+        <div class="w4-subtab-top"><span class="w4-subtab-idx">SUB 04</span><span class="w4-subtab-pill">已完结 · 20 件直览</span></div>
         <div class="w4-subtab-name">小作业四 · 「雲际咖啡」矩阵</div>
-        <div class="w4-subtab-desc">校企产线旗舰 + 衍生品牌族</div>
+        <div class="w4-subtab-desc">芷兰产业园 × 14 品牌矩阵全览</div>
       </label>
     </nav>
 
@@ -1298,12 +1337,87 @@ footer{
         </div>
       </div>
 
-      <!-- ── 小作业（四）：「雲际咖啡」与校企衍生品牌矩阵（周四收尾预告） ── -->
+      <!-- ── 小作业（四）：「雲际咖啡 × 芷兰生物医药产业园」14 品牌矩阵 ── -->
       <div class="w4-subpanel" id="w4-subpanel-4">
-        <div class="stub" style="min-height:360px;">
-          <span class="stub-badge">4 / 4 · SCHEDULED FOR THURSDAY</span>
-          <h3>小作业四｜「雲际咖啡」与校企产品品牌矩阵</h3>
-          <p>立足 <strong>际格投资集团 · 芷兰生物医药产业园（云南德宏盈江）</strong> 真实校企产品线，计划先重点打穿 1 个旗舰商业切口，再结合大作业二积累的 7 族云南民族纹样按「一产品一民族」轻量构建其余 13 个衍生子品牌（预计周四完成并推进总展厅 4/4 收尾）。</p>
+        <div class="work-note">
+          <div class="note-card">
+            <h3><span>01</span>校企真题调研与法规底线</h3>
+            <p>立足云南德宏盈江「芷兰生物医药产业园」与校企真实产线，先查证铁皮石斛（2023 年第 9 号食药同源目录）与白芷（NMPA 2021 年第 74 号化妆品原料目录）合规边界，明确「旗舰主标 + 衍生子品牌族」的双层品牌架构。</p>
+          </div>
+          <div class="note-card">
+            <h3><span>02</span>五步设计流程与 M1–M6 零件库</h3>
+            <p>从真题拆解与法规调研出发，先抽象 6 枚盈江公共视觉小元素（M1–M6），再迁移大作业二 7 族字形骨法，按四大产线×「一产品一民族」展开 14 枚字标分化，最后以逐字验骨与「笔画互换测试」收口。</p>
+          </div>
+          <div class="note-card">
+            <h3><span>03</span>十四品牌矩阵与逐字品控</h3>
+            <p>落地 2 枚旗舰双核（芷兰康养 / 雲际咖啡）+ 4 枚异形字体 IP + 8 枚一产品一民族衍生子品牌，全员逐字复核淘汰缺笔/粘连初稿。（附注：本次作业焊在床上一整天于断电前极限完成）</p>
+          </div>
+        </div>
+
+        <input class="g-radio" type="radio" name="grp-w4s4" id="w4s4-all" checked>
+        <input class="g-radio" type="radio" name="grp-w4s4" id="w4s4-g0">
+        <input class="g-radio" type="radio" name="grp-w4s4" id="w4s4-g1">
+        <input class="g-radio" type="radio" name="grp-w4s4" id="w4s4-g2">
+        <input class="g-radio" type="radio" name="grp-w4s4" id="w4s4-g3">
+        <div class="layout">
+          <div class="side-col">
+            <nav class="side" aria-label="小作业四雲际咖啡与芷兰矩阵分组">
+              <label class="side-item" for="w4s4-all"><span class="side-idx">00</span><span class="side-name">全流程＋14品牌总览</span><span class="side-cnt">20/20</span></label>
+              <label class="side-item" for="w4s4-g0"><span class="side-idx">01</span><span class="side-name">调研、零件与复盘</span><span class="side-cnt">6/6</span></label>
+              <label class="side-item" for="w4s4-g1"><span class="side-idx">02</span><span class="side-name">旗舰双核主标</span><span class="side-cnt">2/2</span></label>
+              <label class="side-item" for="w4s4-g2"><span class="side-idx">03</span><span class="side-name">四大异形字体 IP</span><span class="side-cnt">4/4</span></label>
+              <label class="side-item" for="w4s4-g3"><span class="side-idx">04</span><span class="side-name">八大一产品一民族</span><span class="side-cnt">8/8</span></label>
+            </nav>
+            <div class="ppt-grid">
+              <a class="ppt-btn ppt-sq" href="files/w4_zhilan_matrix.pptx" download="小作业四-雲际咖啡与芷兰14品牌矩阵-温博文24130745009.pptx" title="下载作业四（四）雲际咖啡与芷兰 14 品牌矩阵 PPT" onclick="event.preventDefault();var a=this;fetch(a.href).then(function(r){return r.blob();}).then(function(b){var u=URL.createObjectURL(b);var l=document.createElement('a');l.href=u;l.download=a.getAttribute('download')||'w4_zhilan_matrix.pptx';document.body.appendChild(l);l.click();document.body.removeChild(l);setTimeout(function(){URL.revokeObjectURL(u);},8000);}).catch(function(){location.href=a.href;});"><span class="t">PPT 4</span><span class="s" id="ppt4-sz">12.8 MB</span><span class="a">↓</span></a>
+            </div>
+          </div>
+          <div class="stage">
+            <div class="group-panel skin-zhilan" id="w4s4-p0">
+              <div class="stage-head"><h2>01 前期调研、五步设计流程、M1–M6 零件库与淘汰复盘</h2><span class="stage-tag">真题合规查证 × 5 步管线 × 6 枚盈江零件 × 逐字纠偏</span></div>
+              <div class="grid w4-pair">
+                <figure data-idx="01"><div class="art w4-dark"><img src="img/w4_zhilan_research.png" loading="lazy" decoding="async" alt="芷兰生物医药产业园 前期产线调研与法规边界"></div><figcaption class="fig-cap"><span class="fig-idx">01</span><span class="fig-title">前期产线调研与法规边界：铁皮石斛 2023-9 × 白芷 NMPA 2021-74</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="02"><div class="art w4-dark"><img src="img/w4_zhilan_workflow.png" loading="lazy" decoding="async" alt="五步设计流程与四大产线十四品牌分化架构"></div><figcaption class="fig-cap"><span class="fig-idx">02</span><span class="fig-title">五步设计流程：真题调研 → M1–M6 零件 → 骨法迁移 → 14 品牌分化 → 逐字品控</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="03"><div class="art w4-cream"><img src="img/w4_zhilan_motifs.png" loading="lazy" decoding="async" alt="盈江 6 大公共视觉小元素零件库 M1-M6"></div><figcaption class="fig-cap"><span class="fig-idx">03</span><span class="fig-title">盈江公共视觉零件库（M1–M6）：石斛兰 / 榕树气根 / 咖啡豆 / 大盈江等</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="04"><div class="art w4-cream"><img src="img/w4_zhilan_proc_v1_reject.png" loading="lazy" decoding="async" alt="过程淘汰稿 芷兰康养 V1 养字缺笔作废"></div><figcaption class="fig-cap"><span class="fig-idx">04</span><span class="fig-title">淘汰复盘（一）：芷兰康养 V1「养」字缺中竖，逐字验骨直接作废</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="05"><div class="art w4-cream"><img src="img/w4_zhilan_proc_r1_bone.png" loading="lazy" decoding="async" alt="过程对比稿 芷兰康养 R1 厚重骨力初稿"></div><figcaption class="fig-cap"><span class="fig-idx">05</span><span class="fig-title">过程对比（二）：R1 厚重骨力初稿保留字骨，R2 收敛为丰满花瓣定稿</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="06"><div class="art w4-cream"><img src="img/w4_zhilan_proc_steward_sol.png" loading="lazy" decoding="async" alt="过程返工稿 傣医管家 笔画粘连淘汰版"></div><figcaption class="fig-cap"><span class="fig-idx">06</span><span class="fig-title">返工复盘（三）：傣医管家初版「傣」「管」笔画粘连，重修为竖排飞檐定稿</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+              </div>
+              <div class="w4-note-strip"><strong>五步法与「笔画互换测试」：</strong>先把一个品牌的标志性笔画换给另一个品牌，若仍成立就重画——确保 14 枚字标各有一笔不可替换的签名笔画。</div>
+            </div>
+
+            <div class="group-panel skin-zhilan" id="w4s4-p1">
+              <div class="stage-head"><h2>02 旗舰双核主标（芷兰康养 · 雲际咖啡）</h2><span class="stage-tag">大健康产业园母品牌 × 校企商业饮品旗舰</span></div>
+              <div class="grid w4-pair">
+                <figure data-idx="07"><div class="art w4-cream"><img src="img/w4_zhilan_01_kangyang.png" loading="lazy" decoding="async" alt="01 芷兰康养 旗舰主标定稿"></div><figcaption class="fig-cap"><span class="fig-idx">07</span><span class="fig-title">01 芷兰康养｜石斛三瓣花冠 × 林下深翠宋骨（母品牌旗舰）</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="08"><div class="art w4-cream"><img src="img/w4_zhilan_02_yunji.png" loading="lazy" decoding="async" alt="02 雲际咖啡 旗舰主标定稿"></div><figcaption class="fig-cap"><span class="fig-idx">08</span><span class="fig-title">02 雲际咖啡｜「雲」雨头悬挑屋檐 × 咖啡豆眼 × 三窗日出架构</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+              </div>
+            </div>
+
+            <div class="group-panel skin-zhilan" id="w4s4-p2">
+              <div class="stage-head"><h2>03 四大异形字体 IP 矩阵（03 ～ 06）</h2><span class="stage-tag">笔意同构 × 生长箭头 × 四层靛蓝山岚 × 竖排飞檐水滴</span></div>
+              <div class="grid w4-pair">
+                <figure data-idx="09"><div class="art w4-cream"><img src="img/w4_zhilan_03_xianzi.png" loading="lazy" decoding="async" alt="03 芷兰仙子 异形字体 IP"></div><figcaption class="fig-cap"><span class="fig-idx">09</span><span class="fig-title">03 芷兰仙子｜飞天飘带与仙草舒展同构，水墨飞白灵动 IP</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="10"><div class="art w4-cream"><img src="img/w4_zhilan_04_tianma.png" loading="lazy" decoding="async" alt="04 天麻精灵 异形字体 IP"></div><figcaption class="fig-cap"><span class="fig-idx">10</span><span class="fig-title">04 天麻精灵｜破土嫩芽矢头 × 彝纹螺旋块茎 × 林下萤火光点</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="11"><div class="art w4-cream"><img src="img/w4_zhilan_05_shanshen.png" loading="lazy" decoding="async" alt="05 山神之星 异形字体 IP"></div><figcaption class="fig-cap"><span class="fig-idx">11</span><span class="fig-title">05 山神之星｜四重山岚靛蓝漩涡构筑「山」之阶梯星辰意象</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="12"><div class="art w4-cream"><img src="img/w4_zhilan_06_daiyi.png" loading="lazy" decoding="async" alt="06 傣医管家 异形字体 IP"></div><figcaption class="fig-cap"><span class="fig-idx">12</span><span class="fig-title">06 傣医管家｜傣家竹楼重檐飞角 × 竖排悬针行楷，零粘连精修定稿</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+              </div>
+            </div>
+
+            <div class="group-panel skin-zhilan" id="w4s4-p3">
+              <div class="stage-head"><h2>04 八大「一产品一民族」衍生子品牌（07 ～ 14）</h2><span class="stage-tag">彝 / 佤 / 雕漆 / 纳西 / 藏傣 / 贝叶 / 白族扎染 / 德宏织锦</span></div>
+              <div class="grid w4-pair">
+                <figure data-idx="13"><div class="art w4-cream"><img src="img/w4_zhilan_07_235.png" loading="lazy" decoding="async" alt="07 23.5度漫天麻"></div><figcaption class="fig-cap"><span class="fig-idx">13</span><span class="fig-title">07 23.5°漫天麻｜彝族红黑黄漆器刀刻横笔 × 23.5° 纬度斜切角</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="14"><div class="art w4-cream"><img src="img/w4_zhilan_08_mijing.png" loading="lazy" decoding="async" alt="08 密境之礼"></div><figcaption class="fig-cap"><span class="fig-idx">14</span><span class="fig-title">08 密境之礼｜佤族木鼓竖向音槽 × 寨门牛角冠顶 × 天麻朱印</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="15"><div class="art w4-cream"><img src="img/w4_zhilan_09_mixia.png" loading="lazy" decoding="async" alt="09 芷兰密匣"></div><figcaption class="fig-cap"><span class="fig-idx">15</span><span class="fig-title">09 芷兰密匣｜雕漆榫卯结构 × 四十五度斜角石斛药匣定稿</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="16"><div class="art w4-cream"><img src="img/w4_zhilan_10_bencao.png" loading="lazy" decoding="async" alt="10 东方本草"></div><figcaption class="fig-cap"><span class="fig-idx">16</span><span class="fig-title">10 东方本草｜纳西东巴象形太阳/山岳/树芽 × 青苔草根双叶</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="17"><div class="art w4-cream"><img src="img/w4_zhilan_11_zangyao.png" loading="lazy" decoding="async" alt="11 傣医藏药"></div><figcaption class="fig-cap"><span class="fig-idx">17</span><span class="fig-title">11 傣医藏药｜藏式平凿红金回纹吉祥结 × 傣族棕榈弧线混编</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="18"><div class="art w4-cream"><img src="img/w4_zhilan_12_beiye.png" loading="lazy" decoding="async" alt="12 贝叶手账"></div><figcaption class="fig-cap"><span class="fig-idx">18</span><span class="fig-title">12 贝叶手账｜傣族贝叶经扇形叶脉 × 穿孔装订金线眼点缀</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="19"><div class="art w4-cream"><img src="img/w4_zhilan_13_xiangnang.png" loading="lazy" decoding="async" alt="13 本草香囊"></div><figcaption class="fig-cap"><span class="fig-idx">19</span><span class="fig-title">13 本草香囊｜白族靛蓝扎染负空间透气孔 × 「囊」字全笔精确核验</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+                <figure data-idx="20"><div class="art w4-cream"><img src="img/w4_zhilan_14_youli.png" loading="lazy" decoding="async" alt="14 盈江有礼"></div><figcaption class="fig-cap"><span class="fig-idx">20</span><span class="fig-title">14 盈江有礼｜大盈江三道流线水纹 × 德宏织锦菱格 × 8×8 方印</span><span class="fig-zoom">查看大图 ⤢</span></figcaption></figure>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
